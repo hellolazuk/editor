@@ -981,7 +981,16 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
   if(m&&k==='z'){e.preventDefault();goH(e.shiftKey?1:-1)}else if(m&&k==='y'){e.preventDefault();goH(1)}});
 
 /* ---------- new project ---------- */
+function bReset(){
+  B.tok++;B.act=null;B.cur=null;B.live=false;B.mode='bulk';B.scope='one';B.li=0;B.eff=null;bPrev=false;
+  BASE=null;BI={};BSEL=[];
+  BQ.res.forEach(r=>URL.revokeObjectURL(r.url));BQ={jobs:[],next:0,res:[],run:false,stop:false};
+  $('bres').innerHTML='';$('bdl').hidden=true;$('bmsg').textContent='';$('bprog').style.display='none';
+  $('btext').value='';$('bn').value='5';$('bedacc').open=false;$('btabs').innerHTML='';
+}
 function resetAll(){
+  if(bulkBusy){$('ov2').classList.remove('on');return}
+  bReset();
   video.pause();if(video.src)URL.revokeObjectURL(video.src);video.removeAttribute('src');video.load();
   Object.assign(S,{dur:5,start:0,dark:.55,fade:true,mute:true,vd:0,layers:[],sel:-1,has:false,grid:false,curFile:null});
   rmMusic();applyAudio();
@@ -992,7 +1001,7 @@ function resetAll(){
   $('reopen').hidden=true;$('ov').classList.remove('on');$('ov2').classList.remove('on');
   $('scrub').value=0;$('tm').textContent='0.0 / 5.0s';$('play').textContent='▶';
   const m=$('msg');m.dataset.i18n='expinfo';m.textContent=T('expinfo');$('prog').style.display='none';
-  setAR('9:16');renderLayers();fillPanel();goTab('clip');HS=[];hx=-1;pushH()}
+  setAR('9:16');renderLayers();fillPanel();goTab('clip');renderBulk();setBgo();HS=[];hx=-1;pushH()}
 $('newp').onclick=()=>$('ov2').classList.add('on');
 $('rstno').onclick=()=>$('ov2').classList.remove('on');
 $('rst').onclick=resetAll;
