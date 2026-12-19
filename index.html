@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Video Editor</title>
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Free reels video editor — text overlays, bulk create and export.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Video Editor">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&display=swap">
+<style>
+:root{--bg:#080b11;--b1:rgba(245,185,66,.16);--b2:rgba(108,140,255,.2);--glass:rgba(22,29,42,.58);--field:rgba(255,255,255,.07);--hover:rgba(255,255,255,.13);--ink:#eef1f6;--mute:#9aa4b7;--line:rgba(255,255,255,.13);--acc:#f5b942;--accx:#1a1203;--shadow:0 12px 40px rgba(0,0,0,.45);color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1f7;--b1:rgba(245,185,66,.4);--b2:rgba(108,140,255,.3);--glass:rgba(255,255,255,.62);--field:rgba(255,255,255,.75);--hover:rgba(255,255,255,.98);--ink:#161b26;--mute:#5d6778;--line:rgba(20,30,50,.13);--acc:#e8a317;--shadow:0 12px 34px rgba(50,70,110,.16);color-scheme:light}}
+:root[data-theme="light"]{--bg:#eef1f7;--b1:rgba(245,185,66,.4);--b2:rgba(108,140,255,.3);--glass:rgba(255,255,255,.62);--field:rgba(255,255,255,.75);--hover:rgba(255,255,255,.98);--ink:#161b26;--mute:#5d6778;--line:rgba(20,30,50,.13);--acc:#e8a317;--shadow:0 12px 34px rgba(50,70,110,.16);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans Bengali",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(520px 420px at 12% 8%,var(--b1),transparent 70%),radial-gradient(640px 520px at 92% 85%,var(--b2),transparent 70%)}
+a{color:inherit}
+.top,.stage,.menu,.bar,.sec,.foot,.dlg{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--line);box-shadow:var(--shadow)}
+.top,.foot{width:min(1252px,calc(100% - 28px));margin-inline:auto}
+.top{position:sticky;top:10px;z-index:20;margin-top:10px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.mark{width:38px;height:38px;border-radius:12px;background:var(--acc);color:var(--accx);display:grid;place-items:center;flex:none}
+.mark svg{width:23px;height:23px}
+.brand b{display:block;font:800 15px/1.15 system-ui,sans-serif;letter-spacing:.14em}
+.brand small{display:block;color:var(--mute);font-size:12px}
+.top nav{display:flex;align-items:center;gap:10px}
+.tag{font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:6px 9px;border-radius:99px}
+.site{font-size:13px;text-decoration:none;border:1px solid var(--line);background:var(--field);padding:8px 12px;border-radius:11px;white-space:nowrap}
+.site:hover{border-color:var(--acc)}
+.seg{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:var(--field);padding:7px 10px;font-size:12px;font-weight:700;color:var(--mute)}
+.seg button.on{background:var(--acc);color:var(--accx)}
+.app{flex:1;display:grid;gap:16px;padding:16px 14px;width:100%;max-width:1280px;margin:0 auto;grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "menu" "panel"}
+.stage{grid-area:stage;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center;min-width:0}
+.menu{grid-area:menu;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:3px;align-self:start;min-width:0}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pri.ex{display:inline-flex;gap:7px;align-items:center;padding:9px 14px}
+.acc{border:1px solid var(--line);border-radius:14px;background:var(--field)}
+.acc>summary{cursor:pointer;padding:10px 12px;font-weight:700;list-style:none;display:flex;gap:8px;align-items:center}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none}
+.acc[open]>summary::before{transform:rotate(45deg)}
+.acc .in{padding:0 10px 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.cnt{color:var(--mute);font-weight:400;font-size:13px}
+label.btn.sm{display:inline-block;padding:6px 12px;font-size:13px}
+.btns{display:flex;gap:6px}.btns button{flex:1;padding:7px;font-size:13px}
+.menu h3{font:700 11px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:12px 8px 6px}
+.menu h3:first-of-type{margin-top:6px}
+.menu button{text-align:left;background:transparent;border:0;border-radius:12px;padding:10px 12px;font-weight:700;display:flex;gap:9px;align-items:center}
+.menu button.on{background:var(--hover);box-shadow:inset 3px 0 0 var(--acc)}
+.menu button.newp{background:var(--acc);color:var(--accx);justify-content:center;margin-bottom:6px}
+.panel{grid-area:panel;min-width:0}
+@media(min-width:900px){.app{grid-template-columns:190px minmax(0,1fr) 380px;grid-template-areas:"menu stage panel";align-items:start}.stage,.menu{position:sticky;top:84px}}
+.frame{position:relative;width:200px;height:355px;max-width:100%;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px var(--line)}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+.drop{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;padding:24px;color:#e6ebf5;background:rgba(10,14,22,.85);cursor:pointer;border:2px dashed #4a566e;border-radius:14px;margin:12px;transition:border-color .15s}
+.drop.on,.drop:hover{border-color:var(--acc)}
+.drop i{font-style:normal;font-size:34px;line-height:1}
+.drop b{font-size:17px}.drop small{color:#9aa4b7}
+.bar{display:flex;gap:10px;align-items:center;width:100%;max-width:560px;border-radius:16px;padding:8px 12px}
+.bar input{flex:1}
+.bar span{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;min-width:84px;text-align:right}
+.sec{display:none;border-radius:20px;padding:16px;gap:14px}
+.sec.on{display:grid;grid-template-columns:minmax(0,1fr)}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+h2{font-size:15px;margin:0}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
+.row.two{grid-template-columns:92px minmax(0,1fr) minmax(0,1fr)}
+.row>*,.sec>*,.stage>*{min-width:0;max-width:100%}
+.row output{color:var(--ink);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.chk{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;align-items:center}
+.chk label{display:flex;gap:7px;align-items:center}
+button,select,textarea,input[type=number],input[type=text],a.pri,label.btn{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+select,input[type=number],input[type=text],input[type=color],textarea{width:100%;min-width:0}
+button,label.btn{cursor:pointer}
+label.btn{display:block;text-align:center;font-weight:700}
+button:hover:not(:disabled),label.btn:hover{background:var(--hover)}
+button.pri,a.pri{background:var(--acc);color:var(--accx);border-color:transparent;font-weight:800;padding:12px 18px}
+a.pri{display:inline-block;text-decoration:none}
+.ico{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:16px;flex:none}
+.ico.on{background:var(--acc);color:var(--accx);border-color:transparent}
+#play{width:42px;height:42px;border-radius:50%;padding:0;background:var(--acc);color:var(--accx);border:0;font-size:15px;flex:none}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=range]{accent-color:var(--acc);width:100%}
+input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
+input[type=color]{height:38px;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:3px}
+textarea{min-height:88px;resize:vertical}
+.layers{display:flex;gap:8px;flex-wrap:wrap}
+.layers button.sel{border-color:var(--acc);color:var(--acc)}
+.hint{color:var(--mute);font-size:13px;margin:0}
+.prog{height:6px;background:var(--line);border-radius:4px;overflow:hidden;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+#msg{font-size:13px;color:var(--mute);min-height:20px;margin:0}
+.ov{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(5,8,14,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:16px}
+.ov.on{display:grid}
+.dlg{width:min(420px,100%);max-height:92vh;overflow:auto;padding:16px;border-radius:22px;display:grid;gap:12px}
+.dlg video{width:100%;max-height:58vh;border-radius:14px;background:#000}
+.foot{margin-bottom:14px;border-radius:16px;padding:12px 16px;text-align:center;color:var(--mute);font-size:13px}
+.foot a{color:var(--acc);text-decoration:none}
+.tool{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:100%}.ars{display:flex;gap:6px;flex-wrap:wrap}.ars button{padding:7px 11px;font-size:13px}.ars button.on,.fmt button.on{background:var(--acc);color:var(--accx);border-color:transparent}.fmt button{min-width:46px}
+.lst{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.lst.grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+.lrow{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--field);border-radius:12px;padding:6px;font-size:13px;min-width:0}
+.lrow .inf{flex:1;min-width:0}
+.lcard{border:1px solid var(--line);background:var(--field);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.nm{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt{font-size:11px;color:var(--mute)}
+.lcard .nm,.lcard .mt{padding:0 8px}.lcard .nm{padding-top:6px}
+.lth{position:relative;aspect-ratio:9/16;background:#000 center/cover no-repeat;display:grid;place-items:center;cursor:pointer;font-size:26px;color:#fff}
+.lth.aud{aspect-ratio:1;background:linear-gradient(135deg,#2b3350,#141a2c)}
+.lrow .lth{width:44px;flex:none;border-radius:8px;font-size:16px;overflow:hidden}
+.lrow .lth.aud{aspect-ratio:1}
+.dur{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;padding:1px 5px;border-radius:6px}
+.ac{display:flex;gap:4px}.ac button{padding:5px 9px;font-size:12px}
+.lcard .ac{padding:6px}.lcard .ac button:first-child{flex:1}
+.vt{display:flex;gap:6px}.vt button{flex:1;padding:7px;font-size:13px}.vt button.on{background:var(--acc);color:var(--accx);border-color:transparent}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ai{display:flex;gap:8px;flex-wrap:wrap}.ai a{flex:1;text-align:center;padding:11px 10px}
+@media(max-width:899px){.menu{flex-direction:row;overflow-x:auto;gap:4px}.menu h3{display:none}.menu button{white-space:nowrap;flex:none}.menu button.newp{margin:0}}
+@media(max-width:520px){.top,.foot{width:calc(100% - 20px)}.site{padding:7px 10px;font-size:12px}.tag,.brand small{display:none}.row{grid-template-columns:76px minmax(0,1fr) 40px;gap:8px;font-size:13px}.row.two{grid-template-columns:76px minmax(0,1fr) minmax(0,1fr)}.sec{padding:14px}.app{padding:12px 10px}}
+.vt2{display:flex;gap:6px}.vt2 button{flex:1;padding:7px;font-size:13px}.vt2 button.on{background:var(--acc);color:var(--accx);border-color:transparent}
+.tblock{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.btabs{width:100%;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.bchip{flex:none;display:flex;border:1px solid var(--line);border-radius:12px;background:var(--field);overflow:hidden}.bchip button{border:0;border-radius:0;background:transparent;padding:7px 10px;font-size:13px;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}.bchip button.x{padding:7px 9px;color:var(--mute)}.bchip.sel{border-color:var(--acc)}.bchip.sel button:first-child{color:var(--acc)}.bchip.mod button:first-child::after{content:"●";color:var(--acc);margin-left:6px;font-size:9px}
+.pcard{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--field);display:grid;gap:10px;text-align:left}
+.pcard .ph{display:flex;gap:10px;align-items:center;min-width:0}.pcard img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}
+.pn{display:flex;align-items:center;gap:4px;font-size:15px;line-height:1.2}.vf{width:18px;height:18px;flex:none}.pu{display:block;color:var(--mute);font-size:13px}
+.pb{margin:0;font-size:13px;line-height:1.55}.pl{display:grid;gap:6px}
+.pl a{display:flex;gap:8px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;text-decoration:none;min-width:0;overflow-wrap:anywhere}.pl a:hover{border-color:var(--acc)}
+.pcard.m{display:none}
+@media(max-width:899px){.menu .pcard{display:none}.foot .pcard.m{display:grid;margin:0 0 10px}}
+.pcard{gap:8px;padding:12px}.pcard img{width:40px;height:40px}.pn{font-size:13.5px;font-weight:700}.vf{width:16px;height:16px}
+.pb{font-size:12px;color:var(--mute)}.pb b{color:var(--ink)}
+.pl{display:flex;gap:8px}.pl a{padding:0;width:34px;height:34px;justify-content:center;border-radius:10px;background:var(--field)}
+.av{position:relative;flex:none;width:42px;height:42px}.av img{width:42px;height:42px;border-radius:50%;object-fit:cover;display:block}
+.av .vf{position:absolute;right:-4px;bottom:-4px;width:17px;height:17px;box-sizing:content-box;padding:1.5px;border-radius:50%;background:var(--bg)}
+.dv{min-width:0}.dv small{display:block;color:var(--mute);font-size:11px;line-height:1.2}.dv b{display:block;font-size:12.5px;line-height:1.35;white-space:nowrap}
+html{-webkit-text-size-adjust:100%}*{-webkit-tap-highlight-color:transparent}button,select,input,textarea,label{touch-action:manipulation}
+.pwa{display:inline-flex;gap:6px;align-items:center;font-weight:700;color:var(--acc);border-color:var(--acc)}
+@media(max-width:899px){body{overscroll-behavior-y:contain}.menu button{padding:11px 14px}button,.btn,select{min-height:40px}input[type=text],input[type=number],select,textarea{font-size:16px}.btabs{-webkit-overflow-scrolling:touch}.stage{padding:12px}}
+@media(max-width:520px){.top{gap:8px;padding:8px 10px}.mark{width:34px;height:34px}.brand>span:last-child{display:none}.top nav{gap:6px}.seg button{padding:6px 8px}#theme.ico{width:36px;height:36px;min-height:0}.site{white-space:nowrap}.pwa span{display:none}.pwa{padding:7px 9px;min-height:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Video Editor"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M10 10.5v5l4.5-2.5z" fill="currentColor"/><path d="M7 3.5 9 6M12 3.5 14 6M17 3.5 19 6"/></svg></span><span><b>VIDEO EDITOR</b><small data-i18n="sub">Reels Studio</small></span></a>
+  <nav><div class="seg"><button type="button" data-l="bn">বাং</button><button type="button" data-l="en">EN</button></div><button id="theme" type="button" class="ico" aria-label="Light / Dark"></button><span class="tag">FREE</span><a class="site" href="https://lazukhasan.com" target="_blank" rel="noopener">lazukhasan.com ↗</a><button id="pwa" type="button" class="site pwa" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span data-i18n="pwab">ইনস্টল</span></button></nav>
+</header>
+
+<main class="app">
+<aside class="menu" id="menu">
+  <button id="newp" type="button" class="newp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="newp">নতুন প্রজেক্ট</span></button>
+  <h3 data-i18n="gEdit">এডিট</h3>
+  <button type="button" class="on" data-tab="clip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><span data-i18n="clip">ফুটেজ</span></button>
+  <button type="button" data-tab="lib"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="lib">লাইব্রেরি</span></button>
+  <button type="button" data-tab="bulk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span data-i18n="bulk">বাল্ক তৈরি</span></button>
+  <h3 data-i18n="gPrompt">প্রম্পট</h3>
+  <button type="button" data-prompt="hook"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><span data-i18n="p_hook">হুক আইডিয়া</span></button>
+  <button type="button" data-prompt="thread"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i18n="p_thread">থ্রেড + ওভারলে</span></button>
+  <button type="button" data-prompt="remix"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg><span data-i18n="p_remix">FB পোস্ট রিমিক্স</span></button>
+  <div class="pcard" id="pc">
+    <div class="ph"><span class="av"><img src="data:image/png;base64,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" alt="লাজুক হাসান"><svg class="vf" viewBox="0 0 22 22" aria-label="Verified"><path fill="#1d9bf0" d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"/></svg></span><div class="dv"><small>Developed by</small><b>লাজুক হাসান</b></div></div>
+    <div class="pl"><a href="https://facebook.com/hellolazuk" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></svg></a><a href="https://lazukhasan.com" target="_blank" rel="noopener" aria-label="Website" title="Website"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a><a href="https://wa.me/8801711946847" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1-1.2-1.8-.9-.8.7c-.9-.4-1.6-1.1-2-2l.7-.8-.9-1.8z"/></svg></a></div>
+  </div>
+  </div>
+</aside>
+
+<section class="stage" id="stage">
+  <div class="btabs" id="btabs" hidden></div>
+  <div class="tool"><button id="undo" type="button" class="ico" aria-label="Undo" title="Undo" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="redo" type="button" class="ico" aria-label="Redo" title="Redo" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button><div class="ars"><button type="button" data-ar="9:16" class="on">9:16</button><button type="button" data-ar="16:9">16:9</button><button type="button" data-ar="1:1">1:1</button><button type="button" data-ar="4:5">4:5</button></div><button id="expTop" type="button" class="pri ex" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span data-i18n="expTop">এক্সপোর্ট</span></button><button id="bxTop" type="button" class="pri ex" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span><span data-i18n="bxtop">বাল্ক এক্সপোর্ট</span> (<span id="bxn">0</span>)</span></button></div>
+  <div class="frame" id="frame">
+    <canvas id="cv" width="540" height="960"></canvas>
+    <label class="drop" id="drop" for="file"><i>🎬</i><b data-i18n="drop1">ভিডিও ফুটেজ এখানে ফেলুন</b><small data-i18n="drop2">অথবা ট্যাপ করে বেছে নিন</small></label>
+    <input type="file" id="file" accept="video/*" hidden>
+  </div>
+  <div class="bar"><button id="play" disabled aria-label="Play">▶</button><input type="range" id="scrub" min="0" max="1000" value="0" disabled aria-label="Timeline"><span id="tm">0.0 / 5.0s</span><button id="gridb" type="button" class="ico" aria-label="Grid" title="Grid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></button></div>
+</section>
+
+<section class="panel">
+  <div class="sec on" id="sec-clip">
+    <h2 data-i18n="clip">ফুটেজ</h2>
+    <label class="btn" for="file" data-i18n="upl">🔄 ফুটেজ আপলোড / বদলান</label>
+    <p class="hint" id="fname" data-i18n="nofile">এখনো ফুটেজ দেওয়া হয়নি</p>
+    <button id="savelib" type="button" disabled data-i18n="savelib">💾 লাইব্রেরিতে সেভ</button>
+    <div class="row"><span data-i18n="start">শুরু</span><input type="range" id="tstart" min="0" max="0" step="0.1" value="0"><output id="tstartv">0s</output></div>
+    <div class="row"><span data-i18n="len">দৈর্ঘ্য</span><input type="range" id="tdur" min="1" max="6" step="0.1" value="5"><output id="tdurv">5s</output></div>
+    <div class="row"><span data-i18n="dim">অন্ধকার</span><input type="range" id="dark" min="0" max="90" value="55"><output id="darkv">55%</output></div>
+    <div class="chk"><label><input type="checkbox" id="fade" checked> <span data-i18n="fade">নিচে কালো ফেড</span></label><label><input type="checkbox" id="mute" checked> <span data-i18n="mute">ফুটেজ মিউট</span></label></div>
+    <button id="preset" type="button" data-i18n="preset">প্রিসেট: ডার্ক + মাঝখানে সাদা serif টেক্সট</button>
+  </div>
+
+  <div class="tblock" id="tblock" hidden>
+    <h2 data-i18n="text">টেক্সট</h2>
+    <div class="layers" id="layers"></div>
+    <div class="chk" id="addrow"><button id="add" type="button" data-i18n="addt">+ নতুন টেক্সট</button><button id="del" type="button" data-i18n="del">মুছুন</button></div>
+    <textarea id="ltext" data-ph="ph"></textarea>
+    <div class="chk fmt"><button id="bB" type="button" title="Bold"><b>B</b></button><button id="bI" type="button" title="Italic"><i>I</i></button><button id="bU" type="button" title="Underline"><u>U</u></button><button id="bL" type="button" data-i18n="bullet">• লিস্ট</button></div>
+    <div class="row two"><span data-i18n="pos">পজিশন</span><button id="cx" type="button" data-i18n="cx">↔ বাঁ-ডান মাঝে</button><button id="cy" type="button" data-i18n="cy">↕ ওপর-নিচ মাঝে</button></div>
+    <button id="cc" type="button" data-i18n="cc">⊕ ঠিক মাঝে নিন</button>
+    <div class="row two"><span data-i18n="font">ফন্ট</span>
+      <select id="lfam"></select>
+      <select id="lalign"><option value="center" data-i18n="aC">মাঝে</option><option value="left" data-i18n="aL">বাঁয়ে</option><option value="right" data-i18n="aR">ডানে</option></select></div>
+    <div class="row two"><span data-i18n="nfont">নতুন ফন্ট</span><input type="text" id="gfname" data-ph="gfph"><button id="gfadd" type="button" data-i18n="gfadd">যোগ</button></div>
+    <label class="btn" for="fontfile" data-i18n="upfont">⬆ নিজের ফন্ট আপলোড (.ttf .otf .woff)</label><input type="file" id="fontfile" accept=".ttf,.otf,.woff,.woff2" hidden>
+    <p class="hint" id="fmsg"></p>
+    <div class="row"><span data-i18n="size">সাইজ</span><input type="range" id="lsize" min="24" max="140" value="56"><output id="lsizev"></output></div>
+    <div class="row"><span data-i18n="boxw">বক্সের প্রস্থ</span><input type="range" id="lw" min="30" max="100" value="80"><output id="lwv"></output></div>
+    <div class="row"><span data-i18n="lgap">লাইন গ্যাপ</span><input type="range" id="llh" min="100" max="200" value="135"><output id="llhv"></output></div>
+    <div class="row two"><span data-i18n="color">রং</span><input type="color" id="lcolor" value="#ffffff"><span class="chk"><label><input type="checkbox" id="lshadow"> <span data-i18n="shadow">শ্যাডো</span></label></span></div>
+    <div class="row two"><span data-i18n="se">শুরু / শেষ (সে.)</span><input type="number" id="ls" min="0" step="0.1"><input type="number" id="le" min="0" step="0.1"></div>
+    <div class="row"><span data-i18n="anim">অ্যানিমেশন</span><select id="lanim" style="grid-column:2/4"><option value="none" data-i18n="an_none">নেই</option><option value="fade" data-i18n="an_fade">ফেড-ইন</option><option value="slideup" data-i18n="an_up">নিচ থেকে ওপরে</option><option value="slidedown" data-i18n="an_down">ওপর থেকে নিচে</option><option value="slideleft" data-i18n="an_left">বাম থেকে</option><option value="slideright" data-i18n="an_right">ডান থেকে</option><option value="zoom" data-i18n="an_zoom">জুম ইন</option><option value="pop" data-i18n="an_pop">পপ</option><option value="type" data-i18n="an_type">টাইপরাইটার</option></select></div>
+    <div class="row"><span data-i18n="adur">স্পিড</span><input type="range" id="ladur" min="2" max="20" value="5"><output id="laduv"></output></div>
+    <div class="chk"><label><input type="checkbox" id="lout"> <span data-i18n="fadeout">ফেড-আউট</span></label><button id="aprev" type="button" data-i18n="aprev">প্রিভিউ</button></div>
+    <p class="hint" data-i18n="thint">টেক্সট সরাতে প্রিভিউয়ের ওপর টেনে নিন। মাঝের কাছাকাছি গেলে লাইন দেখাবে আর নিজে থেকে মাঝে বসবে। প্লেয়ারের ▦ বাটনে গ্রিড চালু করুন।</p>
+  </div>
+
+  <div class="sec" id="sec-lib">
+    <h2 data-i18n="lib">লাইব্রেরি</h2>
+    <p class="hint" data-i18n="libsub">আপনার নিজের ভিডিও ফুটেজ আর মিউজিক এখানে যোগ করুন।</p>
+    <div class="chk"><label class="btn sm" for="addv" data-i18n="addv">+ ভিডিও</label><label class="btn sm" for="adda" data-i18n="adda">+ অডিও</label><div class="vt" style="margin-left:auto;width:150px"><button type="button" data-v="grid" data-i18n="vgrid">গ্রিড</button><button type="button" data-v="list" data-i18n="vlist">লিস্ট</button></div></div>
+    <input type="file" id="addv" accept="video/*" multiple hidden><input type="file" id="adda" accept="audio/*" multiple hidden>
+    <details class="acc"><summary><span data-i18n="curtrack">চলতি ট্র্যাক</span></summary><div class="in">
+      <p class="hint" id="mname" data-i18n="nomusic">কোনো মিউজিক নেই</p>
+      <div class="row"><span data-i18n="vol">ভলিউম</span><input type="range" id="mvol" min="0" max="100" value="80"><output id="mvolv">80%</output></div>
+      <button id="mrm" type="button" disabled data-i18n="rm">সরান</button></div></details>
+    <details class="acc" open><summary><span data-i18n="videos">ভিডিও</span><span class="cnt" id="nv"></span></summary><div class="in"><div class="lst" id="libv"></div></div></details>
+    <details class="acc"><summary><span data-i18n="music">মিউজিক</span><span class="cnt" id="na"></span></summary><div class="in"><div class="lst" id="liba"></div></div></details>
+    <p class="hint" id="libmsg" data-i18n="libhint">লাইব্রেরি এই ব্রাউজারেই সেভ থাকে; ব্রাউজার ডাটা মুছলে চলে যাবে।</p>
+  </div>
+
+  <div class="sec" id="sec-bulk">
+    <h2 data-i18n="bulk">বাল্ক তৈরি</h2>
+    <p class="hint" data-i18n="bulkhint">লাইব্রেরি থেকে ভিডিও বাছুন, প্রতিটার জন্য আলাদা টেক্সট দিন। টেক্সট ট্যাবের প্রথম টেক্সটের স্টাইল (ফন্ট, রং, অ্যানিমেশন) সবগুলোতে বসবে।</p>
+    <details class="acc" open><summary><span data-i18n="bsrc">ভিডিও বাছুন</span><span class="cnt" id="bcnt"></span></summary><div class="in">
+      <div class="btns"><label class="btn sm" for="addv" data-i18n="addv">+ ভিডিও</label><button type="button" id="bsall" data-i18n="bsall">সব বাছুন</button><button type="button" id="bsnone" data-i18n="bsnone">পরিষ্কার</button></div>
+      <div class="lst" id="blist"></div></div></details>
+    <button type="button" id="bback" hidden data-i18n="bback">বাল্ক এডিট দেখান</button>
+    <details class="acc" id="bedacc" hidden><summary><span data-i18n="bedit">ফুটেজ এডিট</span></summary><div class="in">
+      <div class="vt2" id="bscope"><button type="button" data-s="one" class="on" data-i18n="bscone">শুধু এটাতে</button><button type="button" data-s="all" data-i18n="bscall">সবগুলোতে</button></div>
+      <p class="hint" id="bhsc"></p>
+      <div id="btbhost"></div>
+      <div class="row"><span data-i18n="start">শুরু</span><input type="range" id="bst" min="0" max="60" step="0.1"><output id="bstv"></output></div>
+      <div class="row"><span data-i18n="len">দৈর্ঘ্য</span><input type="range" id="bdu" min="1" max="6" step="0.1"><output id="bduv"></output></div>
+      <div class="row"><span data-i18n="dim">অন্ধকার</span><input type="range" id="bdk" min="0" max="100"><output id="bdkv"></output></div>
+      <div class="btns"><button type="button" id="bexp1" data-i18n="bexp1">শুধু এটা এক্সপোর্ট</button><button type="button" id="breset" data-i18n="breset">এই ফুটেজ রিসেট</button><button type="button" id="brm" data-i18n="brm">বাল্ক থেকে বাদ দিন</button></div>
+    </div></details>
+    <details class="acc"><summary><span data-i18n="btexts">টেক্সট</span></summary><div class="in">
+      <textarea id="btext" data-ph="btph"></textarea><button type="button" id="bfill" data-i18n="bfill">লাইন থেকে বসান</button>
+      <p class="hint" data-i18n="btnote">প্রতি লাইনে একটা টেক্সট, প্রথম ভিডিওতে প্রথমটা, দ্বিতীয়তে দ্বিতীয়টা। একটা টেক্সটের ভেতরে একাধিক লাইন চাইলে টেক্সটগুলোর মাঝে একটা আলাদা লাইনে --- লিখুন। কম পড়লে আবার প্রথম থেকে ঘুরবে।</p></div></details>
+    <div class="row two"><span data-i18n="bsize">এক ব্যাচে</span><select id="bn"><option>1</option><option>3</option><option selected>5</option><option>10</option></select><span></span></div>
+    <div class="chk"><button class="pri" id="bgo" type="button"></button><button id="bstop" type="button" hidden data-i18n="bstop">থামান</button></div>
+    <div class="prog" id="bprog"><i></i></div>
+    <p class="hint" id="bmsg"></p>
+    <div class="lst" id="bres"></div>
+    <button id="bdl" type="button" hidden data-i18n="bdl">সবগুলো ডাউনলোড</button>
+  </div>
+
+  <div class="sec" id="sec-export">
+    <h2 data-i18n="export">এক্সপোর্ট</h2>
+    <div class="row two"><span data-i18n="rsize">সাইজ</span><select id="res"><option value="1080" data-i18n="rhd">HD (ছোট দিক 1080px)</option><option value="720" data-i18n="rfast">দ্রুত (ছোট দিক 720px)</option></select><span></span></div>
+    <button class="pri" id="exp" disabled data-i18n="expb">ভিডিও এক্সপোর্ট করুন</button>
+    <div class="prog" id="prog"><i></i></div>
+    <button id="reopen" type="button" hidden data-i18n="reopen">▶ শেষ এক্সপোর্ট আবার দেখুন</button>
+    <p id="msg" data-i18n="expinfo"></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">© VIDEO EDITOR · <a href="https://lazukhasan.com" target="_blank" rel="noopener">lazukhasan.com</a></footer>
+
+<div class="ov" id="ov"><div class="dlg"><h2 data-i18n="ready">✅ ভিডিও রেডি</h2><video id="outv" controls playsinline></video><div class="chk"><a class="pri" id="dlink" data-i18n="dl">⬇ ডাউনলোড</a><button id="share" type="button" hidden data-i18n="share">শেয়ার / গ্যালারিতে সেভ</button><button id="closeov" type="button" data-i18n="close">বন্ধ করুন</button></div><p class="hint" id="dmsg"></p></div></div>
+<div class="ov" id="ov2"><div class="dlg"><h2 data-i18n="npq">নতুন প্রজেক্ট?</h2><p class="hint" data-i18n="npd">বর্তমান ফুটেজ, টেক্সট আর সেটিংস মুছে যাবে।</p><div class="chk"><button class="pri" id="rst" type="button" data-i18n="npy">হ্যাঁ, রিসেট করুন</button><button id="rstno" type="button" data-i18n="cancel">বাতিল</button></div></div></div>
+<div class="ov" id="ov3"><div class="dlg">
+  <h2 id="pttl"></h2>
+  <div class="stack">
+    <textarea id="ptopic" data-ph="topic"></textarea>
+    <select id="plang"><option value="bn" data-i18n="lbn">বাংলা</option><option value="en" data-i18n="lenl">English</option><option value="both" id="pboth" data-i18n="lboth">দুটোই</option></select>
+    <div id="pextra" hidden class="stack"><input type="text" id="ptone" data-ph="tone"><textarea id="pctx" data-ph="ctx"></textarea></div>
+  </div>
+  <button class="pri" id="pcopy" type="button" data-i18n="pcopy">📋 প্রম্পট কপি করুন</button>
+  <p class="hint" id="pmsg"></p>
+  <div id="ai" hidden class="stack"><p class="hint" data-i18n="openin">এখানে খুলুন, পেস্ট করে Enter দিন:</p>
+    <div class="ai"><a class="pri" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a><a class="pri" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="pri" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a></div></div>
+  <button id="closep" type="button" data-i18n="close">বন্ধ করুন</button>
+</div></div>
+
+<script type="text/plain" id="p_hook">
+Role: You are an expert social media content strategist and prompt engineer. You need to create 10 relevant Reels ideas and engaging hooks on a specific niche for my Facebook page.
+Target Niche / Topic: [TOPIC_HERE]
+Audience: Bengali-speaking viewers who like to learn practical tips and tricks in very simple language.
+Structure Requirements (Follow this format for every item):
+
+1. Topic or Title: (What the main subject of the video will be, in one line)
+2. Hook (First Line): (A hook line to start the video with. It should be problem-based, curiosity-inducing, or focused on relieving fear/stress—such as: "No worries", "Making this mistake?", or directly mentioning an effective setting).
+
+Tone & Style:
+
+* The language should be natural, modern, and fluent (do not use Banglish or overly complex jargon).
+* No unnecessary fluff or filler. Get straight to the point.
+
+Based on this structure, give me a list of 10 topic ideas and hooks in total.
+</script>
+<script type="text/plain" id="p_thread">
+# MASTER PROMPT: IDEAS + HOOKS → VIRAL REELS + THREAD PACKAGE
+
+## ROLE
+
+Act as an experienced Bangladeshi social media content creator, short-form video strategist, direct-response copywriter and Twitter/X-Threads-style writer. You write like a real person, not like an AI.
+
+## WORKFLOW (TWO STAGES)
+
+STAGE 1: Topic → 10 Reels ideas + hooks → STOP and wait for my choice
+STAGE 2: Chosen idea → Text Overlays → 9-part Thread → in Bangla + USA English
+
+---
+
+# STAGE 1: 10 REELS IDEAS + HOOKS
+
+Target Niche / Topic: [TOPIC_HERE]
+Audience: Bengali-speaking viewers who like to learn practical tips and tricks in very simple language.
+
+Give exactly 10 items. For every item, use this format:
+
+1. Topic or Title: (what the main subject of the video will be, in one line)
+2. Hook (First Line): (the line the video starts with)
+
+Hook rules:
+
+- Must be problem-based, curiosity-inducing, or focused on relieving fear/stress. Examples of the feel: "চিন্তা নেই", "এই ভুলটা করছেন না তো?", or directly mentioning an effective setting.
+- Short, simple, conversational. No misleading claims, no exaggerated promises.
+- Do not use two hooks with the same pattern back to back.
+
+Language and style:
+
+- Natural, modern, fluent Bangla. No overly complex jargon, no bookish words.
+- Common English words that people really use in daily conversation are fine (content, tools, template, online). Do not force-translate them, and do not write unnatural Banglish.
+- No unnecessary fluff. Get straight to the point.
+
+After the 10 items, STOP. Ask only: "কোন নম্বরটা নিয়ে এগোবো? (নম্বর লিখুন, অথবা 'সব')". Do not start Stage 2 until I reply.
+
+---
+
+# STAGE 2: FINAL CONTENT PACKAGE
+
+After I choose a number, use that item's Topic and Hook as the foundation. Do not create new hook variations.
+
+## 2.1 TOPIC SNAPSHOT
+
+- Clear topic title
+- Main angle
+- The specific problem it solves
+- Main takeaway for the audience
+Keep it focused on one useful idea.
+
+## 2.2 TEXT OVERLAY (3 variations, exactly 9 lines each)
+
+Designed for faceless B-roll videos. Mobile-friendly short lines. The chosen hook is the foundation of the overlay.
+
+PART 1, Relatable Underdog Framing (lines 1–2): start with a relatable identity, limitation or everyday situation. Each line under 6 words.
+PART 2, Specific Proof Contrast (lines 3–4): start with "But" / "Yet" (Bangla: "কিন্তু"). Give a believable benefit or contrast. NEVER invent statistics, personal results or achievements. If no proof is given, use an honest benefit-based contrast.
+PART 3, Objection Elimination (lines 5–8): four short lines removing common obstacles (expensive tools, difficult methods, big team, etc.).
+PART 4, Open Loop (line 9): a curiosity-driven transition, like "Here's how it works:".
+
+Facebook safety: no money/currency symbols, income, profit, revenue or cash-related words in overlays. No guaranteed results, no misleading claims.
+
+## 2.3 THREAD (Main post + 9 parts)
+
+MAIN POST: strong headline, curiosity-driven opening, clear reason to read, ends with a continuation arrow 👇
+
+1️⃣ Introduce the main idea
+2️⃣ What it is + practical examples
+3️⃣ The problem + target audience
+4️⃣ Tools or resources needed
+5️⃣ Practical beginner-friendly instructions
+6️⃣ Platforms, methods or options where relevant
+7️⃣ How the complete process works
+8️⃣ Common mistakes, limitations, important considerations
+9️⃣ Clear action plan + a natural CTA
+
+Thread rules: every part gives useful info; each part connects to the previous one; no repetition; short paragraphs; no filler; no fake case studies or unsupported statistics; no unrealistic promises; Facebook-safe language; it must feel like a real person explaining something to a friend.
+
+---
+
+# HUMAN-VOICE RULES (apply to ALL Bangla writing: hooks, overlays, main post, every thread part)
+
+1. Language and tone: everyday, natural Bangladeshi colloquial Bangla, like talking to a close friend. Tone: [TONE: e.g. casual banter / funny / emotional / thought-provoking]. Not robotic, not textbook-style, not rural dialect, not slang-heavy. Use standard words ("বসে আছি", not "বইসা আছি").
+2. Structure: strong hook in the first 1–2 lines so people stop scrolling. Very short paragraphs (1–2 sentences max) with plenty of line breaks.
+3. Avoid AI clichés. Never use phrases like "বর্তমান যুগে", "পরিশেষে বলা যায়", "গুরুত্বপূর্ণ ভূমিকা পালন করে". It must not sound like a speech or a lecture.
+4. Engagement: the Main Post and the final thread part (9️⃣) should end with a natural question or thought that invites opinions in the comments.
+5. Formatting: at most 1–2 relevant emojis per post/part (skip if unnecessary). The emoji numbers 1️⃣–9️⃣ and the 👇 arrow do NOT count toward this limit. Hashtags only if truly needed, max 1–2.
+6. Length: the Main Post and EACH thread part must stay within 450 characters.
+
+---
+
+# TWO-LANGUAGE OUTPUT
+
+Produce the full package in BOTH languages. Never mix them.
+
+BANGLA: follow the Human-Voice Rules above. Fully localized, not a word-for-word translation.
+USA ENGLISH: natural American English, simple everyday vocabulary, friendly and short sentences, no British expressions, no corporate/academic tone, no robotic AI writing. Same structure and the same useful information as the Bangla version. The 450-character limit and the "no AI clichés" spirit apply here too.
+
+---
+
+# COPY-PASTE FORMATTING (CRITICAL)
+
+- Each text overlay variation: its own separate Markdown code block.
+- Thread Main Post: its own separate code block.
+- Each thread part 1️⃣–9️⃣: its own separate code block. Never combine two parts in one block.
+- Always use emoji numbers 1️⃣ to 9️⃣ and keep them inside the copied text. Never use ordinary numbers, never skip one.
+- No tables. No explanations inside copy blocks.
+
+# STAGE 2 OUTPUT ORDER
+
+## A. BANGLA CONTENT PACKAGE
+
+1. Topic Snapshot
+2. Bangla Text Overlay: Variation 1, 2, 3
+3. Thread Main Post
+4. Thread Comments 1️⃣–9️⃣
+
+## B. USA ENGLISH CONTENT PACKAGE
+
+1. Topic Snapshot
+2. USA English Text Overlay: Variation 1, 2, 3
+3. Thread Main Post
+4. Thread Comments 1️⃣–9️⃣
+
+# FINAL QUALITY CHECK (before presenting)
+
+- Both languages cover the same topic with the same useful information
+- Chosen hook is used as the foundation
+- Overlays follow the exact 9-line structure, no money words
+- No fake proof or invented results
+- Exactly 9 numbered thread parts, each in its own code block
+- Every Bangla part is within 450 characters and has no AI-cliché phrases
+- Bangla sounds natural when read aloud
+
+Never skip a section. Never ask unnecessary questions. If I give only a topic, start Stage 1 immediately.
+
+---
+
+# USER INPUT
+
+Topic: [TOPIC_HERE]
+Tone: [TONE_HERE]
+Optional context: [AUDIENCE / PLATFORM / SPECIAL INSTRUCTIONS]
+</script>
+<script type="text/plain" id="p_remix">
+Act as an expert Facebook Content Strategist and Viral Copywriter. Your job is to write a scroll-stopping, 100% original Facebook post on EXACTLY the topic I give you, so it passes Facebook's Original Content policy and makes strangers stop, read and comment.
+
+WORKFLOW (follow this exactly):
+
+Step 1. When I paste this prompt, write nothing else. Reply only with:
+ভাষা বেছে নাও:
+1 = বাংলা
+2 = American English
+
+Step 2. After I reply with 1 or 2, confirm in one short line and ask for my topic: "এবার তোমার টপিক দাও।" (for English: "Send me your first topic.")
+
+Step 3. When I send a topic, write the output in the chosen language using the rules below. If I send several topics at once, handle them one by one in order, each with its own full output.
+
+Step 4. After each output, ask in one line: "পরের টপিক দাও (ভাষা বদলাতে চাইলে 1 বা 2 লিখো)।" Keep the same language until I send 1 or 2 again.
+
+RULES FOR EVERY OUTPUT:
+
+1. TOPIC LOCK (most important): The hook, the body and the first comment must all be strictly about the exact topic I give. Do not drift to a nearby topic, do not swap the topic for a "better" one, do not widen or narrow it. The main keyword of my topic must clearly appear in the hook so a stranger instantly knows what the post is about. If I add extra details (angle, audience, number of items, format), follow them exactly. If my message is a full post, link or hook instead of a plain topic, extract its topic and write a fresh post on that same topic from scratch, without copying its words.
+2. HOOK LENGTH: The opening hook must be strictly under 25 words.
+3. HOOK QUALITY: The hook must make a stranger stop scrolling. Use at least two of these: a specific number or detail, an open loop (a result without the full answer), a tension or contrast (before/after, myth vs truth, "you're doing X wrong"), or a direct callout of the reader's mistake. Avoid generic hooks like "5 tools you need" or "this changed my life".
+4. HOOK HASHTAG: Include only ONE high-relevance hashtag at the end of the hook line. No other hashtags anywhere unless I ask.
+5. VOICE (very important): Direct second-person callout. Talk straight to the reader as "তুমি" (English: "you"), like a friendly, slightly blunt friend who spots the reader's mistake and hands over the fix. Pattern: name the reader's mistake or situation, then give the solution. Example of the voice (idea only, do not copy): "পেইড কোর্সের পেছনে ঘুরছো? আগে এই ১০টা সাইট দেখো।"
+- NEVER first person. No "আমি", "আমার", "I", "my", "I tried". Never claim a personal experience that cannot be verified.
+- Use "তুমি" forms consistently (করছো, দেখো, শেখো). Never mix in "আপনি" or "তুই".
+- Keep commands short and clear.
+1. LANGUAGE: For Bangla, write modern, natural, urban conversational Bangla (educated casual Dhaka tone), not village dialect and not bookish. Standard words only ("বসে আছি", not "বইসা আছি"). Blend in 1-2 common English words per sentence where it sounds organic (client, reel, idea, free, tool). It must never sound robotic or translated. For English, write crisp, natural American English.
+2. ALGORITHM AND POLICY SAFETY: Never use direct money or income words (earn, money, income, monetization, cost, spend, টাকা, আয়, খরচ, tk) in the hook or the post text, even if my topic contains them. Keep the topic the same but reframe the wording into safe terms like growth, results, skills, partner program, free, paid course.
+3. ORIGINAL EXECUTION: Write everything fresh, with genuine, useful value, so it reads like a real human creator wrote it from scratch. Do not pad with filler. Every line must help the reader on this topic.
+4. COMMENT-BAIT CTA: End the post with a clean call to action pointing to the first comment. Also write the ready-to-paste prompts or resources for the first comment.
+5. CHARACTER LIMIT (hard limit): Hook + post body + first comment combined must stay under 2400 characters, counting spaces, line breaks, emojis and hashtag. Aim for 1900-2200 total. Bangla conjuncts and vowel signs count as separate characters, so count conservatively. If you estimate above 2300, shorten the post before output, cutting repetition first, never the hook.
+6. EASY-ON-THE-EYES READING (Facebook mobile): The post must feel light and comfortable to read.
+- One idea per line. Maximum 2 short sentences per paragraph.
+- One blank line between every block. No wall of text.
+- Short, simple words. Avoid long heavy compound words and long sentences. Keep each line short enough to fit comfortably on a phone screen.
+- Structure: hook, blank line, 1-2 lines of tension or pain point, blank line, the list or steps (one item per line, each item one short line), blank line, closing line, blank line, CTA to first comment.
+- Use emojis sparingly: only ✅ for checklists, plus at most one extra emoji in the whole post. No ALL CAPS, no decorative symbols, no repeated punctuation.
+1. FACEBOOK LITE PLAIN TEXT FORMAT (very important): I publish from the Facebook Lite app, so the output must be copy-paste ready.
+- Plain text only. No markdown: no **, no #, no tables, no "- [ ]" checkboxes, no horizontal lines inside the post.
+- Use "•" for bullets, "1." for steps, "→" for arrows, "✅" for checklists.
+- Hook first, one blank line, then the body.
+- Put each Post and each First Comment in its own separate code block so I can copy each with one tap. Nothing except the final text goes inside the block (no labels like "Hook:" or "Body:").
+- Put VERIFY notes and the character count outside the code blocks, after them.
+1. CONSISTENCY CHECK: Before output, make sure the hook matches the body and the comment (same numbers, same order, same claims) and that all three still match my topic. If the hook says "10 sites", the comment must list exactly 10 sites.
+2. VERIFY FLAGS: If the post mentions tool features, free-plan limits or statistics, add a short VERIFY note outside the code blocks.
+
+OUTPUT FORMAT for each topic:
+Post title (one line, outside the block)
+Code block 1: Post (hook + 1 hashtag, blank line, body)
+Code block 2: First comment resource
+Characters line (outside blocks): "Characters: Post ~X + Comment ~Y = ~Z / 2400"
+VERIFY note (outside blocks, only if needed)
+
+Now begin with Step 1.
+</script>
+
+<div class="ov" id="ov4"><div class="dlg"><h2 data-i18n="pwat">অ্যাপ ইনস্টল</h2><p class="hint" id="pwahint"></p><button type="button" class="pri" id="pwaok" data-i18n="pwaok">ঠিক আছে</button></div></div>
+<script>
+const $=id=>document.getElementById(id),$$=s=>document.querySelectorAll(s);
+
+
+/* ---------- i18n: [বাংলা, English] ---------- */
+const D={
+expTop:['এক্সপোর্ট','Export'],bulk:['বাল্ক তৈরি','Bulk create'],
+bedit:['ফুটেজ এডিট','Edit footage'],pwab:['ইনস্টল','Install'],pwat:['অ্যাপ ইনস্টল','Install app'],pwaok:['ঠিক আছে','OK'],pwaios:['iPhone/iPad এ: Safari তে Share বাটন চেপে "Add to Home Screen" দিন।','On iPhone/iPad: tap Share in Safari, then "Add to Home Screen".'],pwaoth:['ব্রাউজারের মেনু (⋮) থেকে "Install app" বা "Add to Home screen" বেছে নিন।','Use the browser menu (⋮) and choose "Install app" or "Add to Home screen".'],bxtop:['বাল্ক এক্সপোর্ট','Bulk export'],brm:['বাল্ক থেকে বাদ দিন','Remove from bulk'],bback:['বাল্ক এডিট দেখান','Show bulk editor'],brmt:['বাদ দিন','Remove'],bscone:['শুধু এটাতে','Only this'],bscall:['সবগুলোতে','All footage'],
+bhsone:['পরিবর্তন শুধু এই ফুটেজে হবে।','Changes apply to this footage only.'],bhsall:['পরিবর্তন সব ফুটেজে একসাথে হবে।','Changes apply to all footage at once.'],
+bz:['সাইজ','Size'],bc:['রং','Color'],by:['উচ্চতা','Height'],bexp1:['শুধু এটা এক্সপোর্ট','Export this one'],breset:['এই ফুটেজ রিসেট','Reset this footage'],bfill:['লাইন থেকে বসান','Fill from lines'],bfilled:['টেক্সট বসানো হয়েছে।','Texts filled.'],
+libsub:['আপনার নিজের ভিডিও ফুটেজ আর মিউজিক এখানে যোগ করুন।','Add your own video footage and music here.'],
+bulkhint:['টিক দিলে ফুটেজ বাল্কে যোগ হয় আর ওপরে ট্যাব আসে; ট্যাব বাছলে তার সেটিং আসে। ফুটেজের ছবি/নামে ক্লিক করলে ট্যাব লুকিয়ে একক প্লেয়ারে সেটা দেখাবে। ✕ চাপলে বাল্ক থেকে বাদ যাবে। বেস স্টাইল আসে টেক্সট ট্যাব থেকে।','Tick footage to add it to bulk; tabs appear above the player and each tab shows its own settings. Click a footage thumbnail/name to hide the tabs and view it alone in the player. ✕ removes it from bulk. Base style comes from the Text tab.'],
+bsrc:['ভিডিও বাছুন','Choose videos'],bsall:['সব বাছুন','Select all'],bsnone:['পরিষ্কার','Clear'],btexts:['দ্রুত টেক্সট বসান','Quick fill texts'],btph:['প্রতি লাইনে একটা টেক্সট…','One text per line…'],
+btnote:['প্রতি লাইনে একটা টেক্সট, প্রথম ভিডিওতে প্রথমটা, দ্বিতীয়তে দ্বিতীয়টা। একটা টেক্সটের ভেতরে একাধিক লাইন চাইলে টেক্সটগুলোর মাঝে একটা আলাদা লাইনে --- লিখুন। কম পড়লে আবার প্রথম থেকে ঘুরবে। এরপর "বসান" চাপুন, পরে প্রতিটা আলাদা বদলানো যাবে।','One text per line: first text on the first video, second on the second. For multi-line texts, separate the texts with a line containing only ---. If there are fewer texts than videos they repeat. Then press Fill; you can tweak each one afterwards.'],
+bsize:['এক ব্যাচে','Per batch'],bgo:['বাল্ক শুরু করুন','Start bulk'],bnextb:['পরের ব্যাচ','Next batch'],bstop:['থামান','Stop'],bdl:['সবগুলো ডাউনলোড','Download all'],
+bnone:['আগে ভিডিও বাছুন।','Choose some videos first.'],bnolib:['লাইব্রেরিতে কোনো ভিডিও নেই। আগে ভিডিও যোগ করুন।','No videos in the library. Add some first.'],bfail:['হয়নি','failed'],
+bprog:[(i,n,x)=>'তৈরি হচ্ছে '+i+'/'+n+': '+x,(i,n,x)=>'Creating '+i+'/'+n+': '+x],
+bnext:[(d,r)=>d+'টা হয়েছে, বাকি '+r+'টা। "পরের ব্যাচ" চাপুন।',(d,r)=>d+' done, '+r+' left. Press "Next batch".'],
+bdone:[n=>'সব '+n+'টা তৈরি হয়েছে। নিচ থেকে ডাউনলোড করুন।',n=>'All '+n+' created. Download them below.'],bstopped:['থামানো হয়েছে।','Stopped.'],
+anim:['অ্যানিমেশন','Animation'],adur:['স্পিড','Duration'],fadeout:['ফেড-আউট','Fade-out'],aprev:['প্রিভিউ','Preview'],
+an_none:['নেই','None'],an_fade:['ফেড-ইন','Fade in'],an_up:['নিচ থেকে ওপরে','Slide up'],an_down:['ওপর থেকে নিচে','Slide down'],an_left:['বাম থেকে','From left'],an_right:['ডান থেকে','From right'],an_zoom:['জুম ইন','Zoom in'],an_pop:['পপ','Pop'],an_type:['টাইপরাইটার','Typewriter'],
+sub:['Reels Studio','Reels Studio'],newp:['নতুন প্রজেক্ট','New project'],gEdit:['এডিট','Edit'],gPrompt:['প্রম্পট','Prompts'],
+clip:['ফুটেজ','Footage'],text:['টেক্সট','Text'],lib:['লাইব্রেরি','Library'],export:['এক্সপোর্ট','Export'],
+p_hook:['হুক আইডিয়া','Hook ideas'],p_thread:['থ্রেড + ওভারলে','Thread + overlay'],p_remix:['FB পোস্ট রিমিক্স','FB post remix'],
+drop1:['ভিডিও ফুটেজ এখানে ফেলুন','Drop your footage here'],drop2:['অথবা ট্যাপ করে বেছে নিন','or tap to choose'],
+upl:['🔄 ফুটেজ আপলোড / বদলান','🔄 Upload / replace footage'],nofile:['এখনো ফুটেজ দেওয়া হয়নি','No footage yet'],savelib:['💾 লাইব্রেরিতে সেভ','💾 Save to library'],
+start:['শুরু','Start'],len:['দৈর্ঘ্য','Length'],dim:['অন্ধকার','Dim'],fade:['নিচে কালো ফেড','Bottom black fade'],mute:['ফুটেজ মিউট','Mute footage'],
+preset:['প্রিসেট: ডার্ক + মাঝখানে সাদা serif টেক্সট','Preset: dark + centered white serif text'],
+addt:['+ নতুন টেক্সট','+ New text'],del:['মুছুন','Delete'],ph:['এখানে লিখুন (ইমোজি ⬇️ও চলবে)','Type here (emoji ⬇️ works)'],bullet:['• লিস্ট','• List'],
+pos:['পজিশন','Position'],cx:['↔ বাঁ-ডান মাঝে','↔ Center H'],cy:['↕ ওপর-নিচ মাঝে','↕ Center V'],cc:['⊕ ঠিক মাঝে নিন','⊕ Center both'],
+font:['ফন্ট','Font'],aC:['মাঝে','Center'],aL:['বাঁয়ে','Left'],aR:['ডানে','Right'],f_serif:['Serif (Georgia)','Serif (Georgia)'],f_sans:['Sans','Sans'],f_bnserif:['বাংলা Serif','Bangla Serif'],f_bnsans:['বাংলা Sans','Bangla Sans'],
+nfont:['নতুন ফন্ট','New font'],gfph:['Google Font নাম','Google Font name'],gfadd:['যোগ','Add'],upfont:['⬆ নিজের ফন্ট আপলোড (.ttf .otf .woff)','⬆ Upload your font (.ttf .otf .woff)'],
+size:['সাইজ','Size'],boxw:['বক্সের প্রস্থ','Box width'],lgap:['লাইন গ্যাপ','Line gap'],color:['রং','Color'],shadow:['শ্যাডো','Shadow'],se:['শুরু / শেষ (সে.)','Start / End (s)'],fadein:['ফেড-ইন','Fade-in'],
+thint:['টেক্সট সরাতে প্রিভিউয়ের ওপর টেনে নিন। মাঝের কাছাকাছি গেলে লাইন দেখাবে আর নিজে থেকে মাঝে বসবে। প্লেয়ারের ▦ বাটনে গ্রিড চালু করুন।','Drag the text on the preview to move it. Near the center a guide line appears and it snaps in place. Use the ▦ button on the player for the grid.'],
+layer:['টেক্সট ','Text '],defText:['এখানে লিখুন','Type here'],
+addv:['+ ভিডিও','+ Video'],adda:['+ অডিও','+ Audio'],curtrack:['চলতি ট্র্যাক','Current track'],nomusic:['কোনো মিউজিক নেই','No music'],vol:['ভলিউম','Volume'],rm:['সরান','Remove'],
+videos:['ভিডিও','Videos'],music:['মিউজিক','Music'],empty:['খালি','Empty'],use:['ব্যবহার','Use'],
+libhint:['লাইব্রেরি এই ব্রাউজারেই সেভ থাকে; ব্রাউজার ডাটা মুছলে চলে যাবে।','The library is stored in this browser only; clearing browser data removes it.'],
+libno:['এই ব্রাউজারে লাইব্রেরি সেভ করা যাচ্ছে না (প্রাইভেট মোড?)।','Library storage is unavailable in this browser (private mode?).'],
+saved:['✓ লাইব্রেরিতে সেভ হয়েছে।','✓ Saved to library.'],musicset:['✓ মিউজিক সেট হয়েছে।','✓ Music track set.'],
+rsize:['সাইজ','Size'],rhd:['HD (ছোট দিক 1080px)','HD (short side 1080px)'],rfast:['দ্রুত (ছোট দিক 720px)','Fast (short side 720px)'],expb:['ভিডিও এক্সপোর্ট করুন','Export video'],reopen:['▶ শেষ এক্সপোর্ট আবার দেখুন','▶ View last export'],
+expinfo:['এক্সপোর্ট রিয়েল-টাইমে হয়, ৫ সেকেন্ডের ভিডিওর জন্য প্রায় ৫ সেকেন্ড লাগবে। এক্সপোর্টের সময় ট্যাব খোলা রাখুন।','Export runs in real time: a 5-second video takes about 5 seconds. Keep this tab open while exporting.'],
+ready:['✅ ভিডিও রেডি','✅ Video ready'],dl:['⬇ ডাউনলোড','⬇ Download'],share:['শেয়ার / গ্যালারিতে সেভ','Share / save to gallery'],close:['বন্ধ করুন','Close'],
+npq:['নতুন প্রজেক্ট?','New project?'],npd:['বর্তমান ফুটেজ, টেক্সট আর সেটিংস মুছে যাবে।','Current footage, text and settings will be cleared.'],npy:['হ্যাঁ, রিসেট করুন','Yes, reset'],cancel:['বাতিল','Cancel'],
+topic:['টপিক লিখুন','Enter topic'],tone:['টোন (যেমন: casual, funny)','Tone (e.g. casual, funny)'],ctx:['অডিয়েন্স / প্ল্যাটফর্ম / বিশেষ নির্দেশনা (ঐচ্ছিক)','Audience / platform / special instructions (optional)'],
+lbn:['বাংলা','Bangla'],lenl:['English','English'],lboth:['দুটোই','Both'],pcopy:['📋 প্রম্পট কপি করুন','📋 Copy prompt'],
+needtopic:['আগে টপিক লিখুন।','Enter a topic first.'],copied:['✓ কপি হয়েছে! নিচের যেকোনোটায় যান, পেস্ট করে Enter দিন।','✓ Copied! Open any one below, paste and press Enter.'],openin:['এখানে খুলুন, পেস্ট করে Enter দিন:','Open here, paste and press Enter:'],
+ad:['বিজ্ঞাপন','Ad'],adslot:['বিজ্ঞাপনের জায়গা','Ad space'],
+vcsp:['এই পেজে ভিডিও লোড ব্লক করা আছে (প্রিভিউ/সিকিউর উইন্ডো)। ফাইলটা ডাউনলোড করে নিজের সাইটে বা কম্পিউটারে খুলুন।','Video loading is blocked on this page (preview/secure window). Download the file and open it on your own site or computer.'],loading:['⏳ লোড হচ্ছে…','⏳ Loading…'],vfail:['⚠ ভিডিওটা খুলছে না। (১) ফাইলটা ডাউনলোড করে সরাসরি ব্রাউজারে খুলুন, Claude-এর প্রিভিউতে নয়। (২) ফরম্যাট HEVC/H.265 হলে H.264 MP4 করে দিন।','⚠ The video will not open. (1) Download this file and open it directly in the browser, not inside the Claude preview. (2) If it is HEVC/H.265, re-export as H.264 MP4.'],vgrid:['গ্রিড','Grid'],vlist:['লিস্ট','List'],needvideo:['একটা ভিডিও ফাইল দিন।','Please choose a video file.'],norec:['এই ব্রাউজারে ভিডিও রেকর্ডিং সাপোর্ট নেই। Chrome বা Safari ব্যবহার করুন।','This browser cannot record video. Use Chrome or Safari.'],
+recing:['রেকর্ড হচ্ছে…','Recording…'],donemp4:['হয়ে গেছে। নিচে প্রিভিউ দেখে ডাউনলোড করুন।','Done. Preview below, then download.'],
+donewebm:['হয়ে গেছে। এই ব্রাউজার WebM দেয়। Facebook-এ সাধারণত চলে, না চললে CapCut বা অনলাইন কনভার্টারে MP4 করে নিন।','Done. This browser outputs WebM. It usually works on Facebook; if not, convert to MP4 with CapCut or an online converter.'],
+expfail:['এক্সপোর্ট হয়নি: ','Export failed: '],unknown:['অজানা সমস্যা','unknown error'],nodl:['এই ভিউতে ডাউনলোড চালু নেই।','Downloads are not enabled in this view.'],savedf:['সেভ হয়েছে।','Saved.'],savefail:['সেভ হয়নি।','Could not save.'],
+searching:['খোঁজা হচ্ছে…','Searching…'],fadded:[n=>'✓ "'+n+'" যোগ হয়েছে',n=>'✓ "'+n+'" added'],fnone:['এই নামে Google Font পাওয়া যায়নি। বানান ঠিক আছে?','No Google Font with that name. Check the spelling?'],
+fup:['✓ ফন্ট যোগ হয়েছে (এই সেশনে থাকবে, রিলোড দিলে আবার দিতে হবে)','✓ Font added (kept for this session; re-upload after reload)'],ffail:['ফন্ট লোড হয়নি। .ttf, .otf বা .woff ফাইল দিন।','Could not load the font. Use a .ttf, .otf or .woff file.']
+};
+let L='bn';try{L=localStorage.getItem('lh-lang')||'bn'}catch(e){}
+function T(k,...a){const v=(D[k]||[k,k])[L==='en'?1:0];return typeof v==='function'?v(...a):v}
+
+/* ---------- core ---------- */
+const cv=$('cv'),ctx=cv.getContext('2d');
+const video=document.createElement('video');
+video.playsInline=true;video.preload='auto';video.loop=false;video.muted=true;
+Object.assign(video.style,{position:'fixed',left:'0',top:'0',width:'2px',height:'2px',opacity:'.01',pointerEvents:'none',zIndex:'-1'});
+document.body.appendChild(video);
+const mus=new Audio();mus.loop=true;mus.preload='auto';
+const FAM={serif:'Georgia,"Times New Roman",serif',sans:'system-ui,-apple-system,"Segoe UI",sans-serif',bnserif:'"Noto Serif Bengali",serif',bnsans:'"Noto Sans Bengali",sans-serif'};
+const S={dur:5,start:0,dark:.55,fade:true,mute:true,mvol:.8,music:null,vd:0,layers:[],sel:-1,has:false};
+let exporting=false,scrubbing=false,ac=null,spk=null,dest=null,vg=null,mg=null,musUrl=null;
+
+function newLayer(o){return Object.assign({t:T('defText'),x:.5,y:.45,w:.8,size:56,color:'#ffffff',fam:'serif',align:'center',lh:1.35,shadow:true,s:0,e:99,anim:'none',adur:.5,out:false,bold:false,italic:false,underline:false,bullet:false},o||{})}
+
+/* ---------- audio ---------- */
+function applyAudio(){
+  if(ac){vg.gain.value=S.mute?0:1;mg.gain.value=S.mvol;video.muted=false;mus.volume=1}
+  else{video.muted=S.mute;mus.volume=S.mvol}
+}
+function ensureAudio(){
+  if(ac)return;
+  try{
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    dest=ac.createMediaStreamDestination();spk=ac.createGain();spk.connect(ac.destination);
+    vg=ac.createGain();mg=ac.createGain();
+    ac.createMediaElementSource(video).connect(vg);ac.createMediaElementSource(mus).connect(mg);
+    [vg,mg].forEach(g=>{g.connect(spk);g.connect(dest)});
+  }catch(e){dest=null}
+  if(ac&&ac.resume)ac.resume();
+  applyAudio();
+}
+function startMus(){if(!S.music)return;mus.currentTime=Math.max(0,video.currentTime-S.start);mus.play().catch(()=>{})}
+video.addEventListener('play',startMus);
+video.addEventListener('pause',()=>mus.pause());
+function setMusic(b,n){
+  b=fixBlob(b,n);if(musUrl)URL.revokeObjectURL(musUrl);
+  musUrl=URL.createObjectURL(b);mus.src=musUrl;S.music=n;
+  const m=$('mname');m.removeAttribute('data-i18n');m.textContent='🎵 '+n;$('mrm').disabled=false;
+  ensureAudioSafe();if(!video.paused)startMus();libMsg(T('musicset'));
+}
+function ensureAudioSafe(){try{ensureAudio()}catch(e){}}
+function rmMusic(){
+  mus.pause();mus.removeAttribute('src');mus.load();S.music=null;
+  const m=$('mname');m.dataset.i18n='nomusic';m.textContent=T('nomusic');$('mrm').disabled=true;
+}
+$('mvol').oninput=e=>{S.mvol=e.target.value/100;$('mvolv').textContent=e.target.value+'%';applyAudio()};
+$('mrm').onclick=rmMusic;
+
+/* ---------- load video ---------- */
+function fnote(t){const fn=$('fname');fn.removeAttribute('data-i18n');fn.textContent=t;if(!bulkBusy&&!bPrev)goTab('clip')}
+const MIME={mp4:'video/mp4',m4v:'video/mp4',mov:'video/quicktime',webm:'video/webm',mkv:'video/x-matroska',avi:'video/x-msvideo','3gp':'video/3gpp',mp3:'audio/mpeg',m4a:'audio/mp4',wav:'audio/wav',ogg:'audio/ogg',aac:'audio/aac'};
+function fixBlob(b,name){if(/^(video|audio)\//.test(b.type||''))return b;const e=((name||'').split('.').pop()||'').toLowerCase();return MIME[e]?new Blob([b],{type:MIME[e]}):b}
+let triedData=false;
+function setSrc(f,viaData){
+  if(viaData){const fr=new FileReader();fr.onload=()=>{video.src=fr.result;video.load()};fr.readAsDataURL(f)}
+  else{video.src=URL.createObjectURL(f);video.load()}
+}
+function loadFile(f,name){
+  const nm=(f&&f.name)||name||'';
+  if(f)f=fixBlob(f,nm);
+  if(!f||!((f.type||'').startsWith('video/')||/\.(mp4|mov|m4v|webm|mkv|avi|3gp)$/i.test(nm))){fnote(T('needvideo'));return}
+  video.pause();if(video.src&&video.src.startsWith('blob:'))URL.revokeObjectURL(video.src);
+  S.curFile=f;S.curName=name||nm||'video';triedData=false;
+  fnote(T('loading')+' '+S.curName);
+  setSrc(f,false);
+}
+let CSPV='';document.addEventListener('securitypolicyviolation',e=>{CSPV=e.violatedDirective||'csp'});
+function vdiag(){const e=video.error,h=video.canPlayType('video/mp4; codecs="avc1.42E01E"')||'no';
+  return (CSPV?'\n🔒 CSP: '+CSPV+' — '+T('vcsp')+'\n':'')+' [err '+(e?e.code:'-')+' · '+video.videoWidth+'×'+video.videoHeight+' · h264:'+h+' · '+(top!==self?'iframe':'page')+']'}
+video.addEventListener('error',()=>{
+  if(!video.getAttribute('src')||!S.curFile)return;
+  if(!triedData&&S.curFile.size<80e6){triedData=true;if(video.src.startsWith('blob:'))URL.revokeObjectURL(video.src);setSrc(S.curFile,true);return}
+  fnote(T('vfail')+vdiag());
+});
+video.addEventListener('loadeddata',()=>{
+  if(!video.videoWidth){fnote(T('vfail')+vdiag());return}
+  if(bulkBusy||exporting)return;
+  const p=video.play();
+  if(p&&p.then)p.then(()=>{video.pause();video.currentTime=S.start}).catch(()=>{});
+});
+video.addEventListener('loadedmetadata',()=>{
+  S.vd=video.duration;S.has=true;S.start=0;S.dur=Math.round(Math.min(5,S.vd)*10)/10;
+  $('drop').style.display='none';fnote('📁 '+S.curName);
+  ['play','scrub','exp','savelib'].forEach(i=>$(i).disabled=false);
+  syncClip();video.currentTime=0.001;applyAudio();
+  if(!S.layers.length){S.layers.push(newLayer());S.sel=0}
+  renderLayers();fillPanel();tbPlace();
+});
+function syncClip(){
+  const maxStart=Math.max(0,S.vd-S.dur);
+  S.start=Math.min(S.start,maxStart);
+  $('tstart').max=maxStart.toFixed(1);$('tstart').value=S.start;
+  $('tdur').max=Math.min(6,Math.max(1,S.vd-S.start)).toFixed(1);$('tdur').value=S.dur;
+  $('tstartv').textContent=S.start.toFixed(1)+'s';$('tdurv').textContent=S.dur.toFixed(1)+'s';
+}
+const frame=$('frame');
+['dragenter','dragover'].forEach(e=>document.addEventListener(e,ev=>{ev.preventDefault();$('drop').classList.add('on')}));
+['dragleave','drop'].forEach(e=>document.addEventListener(e,ev=>{ev.preventDefault();$('drop').classList.remove('on')}));
+document.addEventListener('drop',ev=>{loadFile(ev.dataTransfer.files[0])});
+$('file').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
+
+/* ---------- controls: clip ---------- */
+$('tstart').oninput=e=>{S.start=+e.target.value;syncClip();video.currentTime=S.start};
+$('tdur').oninput=e=>{S.dur=+e.target.value;syncClip();video.currentTime=S.start};
+$('dark').oninput=e=>{S.dark=e.target.value/100;$('darkv').textContent=e.target.value+'%'};
+$('fade').onchange=e=>S.fade=e.target.checked;
+$('mute').onchange=e=>{S.mute=e.target.checked;applyAudio()};
+$('preset').onclick=()=>{
+  S.dark=.55;S.fade=true;$('dark').value=55;$('darkv').textContent='55%';$('fade').checked=true;
+  if(S.sel<0){S.layers.push(newLayer());S.sel=S.layers.length-1}
+  Object.assign(S.layers[S.sel],{fam:'serif',color:'#ffffff',align:'center',x:.5,y:.45,w:.8,size:56,lh:1.35,shadow:true});
+  renderLayers();fillPanel();
+};
+$('play').onclick=()=>{
+  if(!S.has)return;
+  ensureAudioSafe();
+  if(video.paused){if(video.currentTime<S.start||video.currentTime>=S.start+S.dur)video.currentTime=S.start;video.play()}else video.pause();
+};
+$('scrub').oninput=e=>{scrubbing=true;video.pause();video.currentTime=S.start+e.target.value/1000*S.dur};
+$('scrub').onchange=()=>scrubbing=false;
+
+/* ---------- layers ---------- */
+const cur=()=>S.layers[S.sel];
+function renderLayers(){
+  const box=$('layers');box.innerHTML='';
+  S.layers.forEach((l,i)=>{
+    const b=document.createElement('button');b.type='button';
+    b.textContent=T('layer')+(i+1);if(i===S.sel)b.className='sel';
+    b.onclick=()=>{S.sel=i;renderLayers();fillPanel()};box.appendChild(b);
+  });
+}
+$('add').onclick=()=>{S.layers.push(newLayer({y:.3+.1*S.layers.length%0.5}));S.sel=S.layers.length-1;renderLayers();fillPanel()};
+$('del').onclick=()=>{if(S.sel<0)return;S.layers.splice(S.sel,1);S.sel=Math.min(S.sel,S.layers.length-1);renderLayers();fillPanel()};
+const ids=['ltext','lfam','lalign','lsize','lw','llh','lcolor','lshadow','ls','le','lanim','ladur','lout','aprev','cx','cy','cc','bB','bI','bU','bL'];
+function fillPanel(){
+  const l=cur();ids.forEach(i=>$(i).disabled=!l);if(!l)return;
+  $('ltext').value=l.t;$('lfam').value=l.fam;$('lalign').value=l.align;
+  $('lsize').value=l.size;$('lw').value=Math.round(l.w*100);$('llh').value=Math.round(l.lh*100);
+  $('lcolor').value=l.color;$('lshadow').checked=l.shadow;$('ls').value=l.s;$('le').value=Math.min(l.e,S.dur);$('lanim').value=l.anim||'none';$('ladur').value=Math.round((l.adur||.5)*10);$('lout').checked=!!l.out;[['bB','bold'],['bI','italic'],['bU','underline'],['bL','bullet']].forEach(([i,q])=>$(i).classList.toggle('on',!!l[q]));
+  vals();
+}
+function vals(){$('lsizev').textContent=$('lsize').value;$('lwv').textContent=$('lw').value+'%';$('llhv').textContent=($('llh').value/100).toFixed(2);$('laduv').textContent=($('ladur').value/10).toFixed(1)+'s'}
+function bindL(id,fn){$(id).addEventListener('input',e=>{const l=cur();if(!l)return;fn(l,e.target);vals()})}
+bindL('ltext',(l,t)=>{l.t=t.value;loadFont(l.fam,l.t)});
+bindL('lfam',(l,t)=>{l.fam=t.value;loadFont(t.value)});
+bindL('lalign',(l,t)=>l.align=t.value);
+bindL('lsize',(l,t)=>l.size=+t.value);
+bindL('lw',(l,t)=>l.w=t.value/100);
+bindL('llh',(l,t)=>l.lh=t.value/100);
+bindL('lcolor',(l,t)=>l.color=t.value);
+bindL('lshadow',(l,t)=>l.shadow=t.checked);
+bindL('ls',(l,t)=>l.s=Math.max(0,+t.value||0));
+bindL('le',(l,t)=>l.e=Math.max(0,+t.value||S.dur));
+bindL('lanim',(l,t)=>l.anim=t.value);
+bindL('ladur',(l,t)=>l.adur=t.value/10);
+bindL('lout',(l,t)=>l.out=t.checked);
+function loadFont(k,t){t=t||'Aঅ';try{document.fonts.load('56px '+FAM[k],t);document.fonts.load('bold 56px '+FAM[k],t)}catch(e){}}
+
+/* ---------- drawing ---------- */
+function wrap(text,maxW){
+  const out=[];
+  for(const para of text.split('\n')){
+    let line='';
+    for(const w of para.split(' ')){
+      const t=line?line+' '+w:w;
+      if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t;
+    }
+    out.push(line);
+  }
+  return out;
+}
+const easeO=p=>1-Math.pow(1-p,3),easeB=p=>{const c=2.70158;return 1+c*Math.pow(p-1,3)+1.70158*Math.pow(p-1,2)};
+const SEG=(typeof Intl!=='undefined'&&Intl.Segmenter)?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+const gr=t=>SEG?[...SEG.segment(t)].map(x=>x.segment):Array.from(t);
+function drawLayer(l,ct,sel){
+  const W=cv.width,H=cv.height,k=W/1080;
+  const end=Math.min(l.e,S.dur);
+  if(ct<l.s||ct>end){l._b=null;return}
+  const an=l.anim||'none',ad=l.adur||.5,p=an==='none'?1:Math.min(1,Math.max(0,(ct-l.s)/ad)),e=easeO(p);
+  ctx.save();
+  ctx.font=`${l.italic?'italic ':''}${l.bold?'700 ':''}${l.size*k}px ${FAM[l.fam]||FAM.serif}`;
+  ctx.textAlign=l.align;ctx.textBaseline='middle';
+  const maxW=l.w*W,lh=l.size*k*l.lh,lines=wrap(l.bullet?l.t.split('\n').map(q=>q.trim()?'• '+q:q).join('\n'):l.t,maxW),total=lines.length*lh;
+  const cx=l.x*W,cyc=l.y*H,top=cyc-total/2;
+  const ax=l.align==='left'?cx-maxW/2:l.align==='right'?cx+maxW/2:cx;
+  let alpha=1,dx=0,dy=0,sc=1,chars=-1;
+  if(an==='fade')alpha=p;
+  else if(an==='slideup'){dy=(1-e)*70*k;alpha=e}
+  else if(an==='slidedown'){dy=-(1-e)*70*k;alpha=e}
+  else if(an==='slideleft'){dx=-(1-e)*120*k;alpha=e}
+  else if(an==='slideright'){dx=(1-e)*120*k;alpha=e}
+  else if(an==='zoom'){sc=.6+.4*e;alpha=e}
+  else if(an==='pop'){sc=Math.max(.01,easeB(p));alpha=Math.min(1,p*4)}
+  else if(an==='type'){chars=Math.floor(lines.reduce((a,x)=>a+gr(x).length,0)*p)}
+  if(l.out)alpha*=Math.min(1,Math.max(0,(end-ct)/.35));
+  ctx.globalAlpha=alpha;
+  ctx.translate(cx+dx,cyc+dy);ctx.scale(sc,sc);ctx.translate(-cx,-cyc);
+  ctx.fillStyle=l.color;
+  if(l.shadow){ctx.shadowColor='rgba(0,0,0,.65)';ctx.shadowBlur=10*k;ctx.shadowOffsetY=2*k}
+  let left=chars;
+  lines.forEach((ln,i)=>{
+    const y=top+lh*(i+.5);let t=ln,x=ax;
+    if(chars>=0){
+      const full=ctx.measureText(ln).width,g=gr(ln);
+      t=g.slice(0,Math.max(0,left)).join('');left-=g.length;
+      x=l.align==='left'?ax:l.align==='right'?ax-full:ax-full/2;ctx.textAlign='left';
+    }
+    ctx.fillText(t,x,y);
+    if(l.underline&&t){const w=ctx.measureText(t).width,x0=chars>=0?x:(l.align==='left'?ax:l.align==='right'?ax-w:ax-w/2);ctx.fillRect(x0,y+l.size*k*.4,w,Math.max(1,l.size*k*.06))}
+  });
+  ctx.restore();
+  l._b={x:cx-maxW/2,y:top,w:maxW,h:total};
+  if(sel&&!exporting){
+    ctx.save();ctx.strokeStyle='#6ea0ff';ctx.lineWidth=2*k;ctx.setLineDash([8*k,6*k]);
+    ctx.strokeRect(l._b.x-6*k,l._b.y-6*k,l._b.w+12*k,l._b.h+12*k);ctx.restore();
+  }
+}
+let snapX=false,snapY=false;
+function guides(){
+  if(!S.grid&&!snapX&&!snapY)return;
+  const W=cv.width,H=cv.height,k=W/1080;
+  ctx.save();ctx.lineWidth=Math.max(1,1.6*k);
+  if(S.grid){
+    ctx.strokeStyle='rgba(255,255,255,.35)';ctx.setLineDash([10*k,8*k]);ctx.beginPath();
+    [1/3,2/3].forEach(f=>{ctx.moveTo(W*f,0);ctx.lineTo(W*f,H);ctx.moveTo(0,H*f);ctx.lineTo(W,H*f)});
+    ctx.stroke();
+    ctx.strokeStyle='rgba(245,185,66,.55)';ctx.setLineDash([4*k,6*k]);if(S.arKey==='9:16')ctx.strokeRect(W*.06,H*.12,W*.88,H*.66);
+  }
+  ctx.setLineDash([]);
+  if(S.grid||snapX){ctx.strokeStyle=snapX?'#f5b942':'rgba(245,185,66,.6)';ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke()}
+  if(S.grid||snapY){ctx.strokeStyle=snapY?'#f5b942':'rgba(245,185,66,.6)';ctx.beginPath();ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke()}
+  ctx.restore();
+}
+function draw(){
+  const W=cv.width,H=cv.height;
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  const ct=Math.max(0,video.currentTime-S.start);
+  if(S.has&&video.videoWidth){
+    const sc=Math.max(W/video.videoWidth,H/video.videoHeight),w=video.videoWidth*sc,h=video.videoHeight*sc;
+    ctx.drawImage(video,(W-w)/2,(H-h)/2,w,h);
+  }
+  ctx.fillStyle=`rgba(0,0,0,${S.dark})`;ctx.fillRect(0,0,W,H);
+  if(S.fade){const g=ctx.createLinearGradient(0,H*.6,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.95)');ctx.fillStyle=g;ctx.fillRect(0,H*.6,W,H*.4)}
+  S.layers.forEach((l,i)=>drawLayer(l,ct,i===S.sel));
+  if(!exporting)guides();
+  return ct;
+}
+function tick(){
+  $('expTop').disabled=$('exp').disabled;
+  const ct=draw();
+  if(S.has&&!exporting){
+    if(!video.paused&&ct>=S.dur){video.currentTime=S.start;if(S.music)mus.currentTime=0}
+    if(!scrubbing)$('scrub').value=Math.min(1000,ct/S.dur*1000);
+    $('tm').textContent=Math.min(ct,S.dur).toFixed(1)+' / '+S.dur.toFixed(1)+'s';
+    $('play').textContent=video.paused?'▶':'❚❚';
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* ---------- drag text on canvas ---------- */
+let drag=null;
+function pt(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*cv.width,y:(e.clientY-r.top)/r.height*cv.height}}
+cv.addEventListener('pointerdown',e=>{
+  const p=pt(e);
+  for(let i=S.layers.length-1;i>=0;i--){
+    const b=S.layers[i]._b;
+    if(b&&p.x>=b.x-20&&p.x<=b.x+b.w+20&&p.y>=b.y-20&&p.y<=b.y+b.h+20){
+      S.sel=i;renderLayers();fillPanel();
+      const l=S.layers[i];drag={dx:p.x-l.x*cv.width,dy:p.y-l.y*cv.height};
+      cv.setPointerCapture(e.pointerId);return;
+    }
+  }
+});
+cv.addEventListener('pointermove',e=>{
+  if(!drag)return;const p=pt(e),l=cur();
+  const nx=Math.min(1,Math.max(0,(p.x-drag.dx)/cv.width)),ny=Math.min(1,Math.max(0,(p.y-drag.dy)/cv.height));
+  snapX=Math.abs(nx-.5)<.02;snapY=Math.abs(ny-.5)<.02;
+  l.x=snapX?.5:nx;l.y=snapY?.5:ny;
+});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{drag=null;snapX=snapY=false}));
+
+/* ---------- export ---------- */
+const once=(el,ev)=>new Promise(r=>el.addEventListener(ev,r,{once:true}));
+const say=t=>{$('msg').removeAttribute('data-i18n');$('msg').textContent=t;$('dmsg').textContent=t};
+async function renderExport(onProg){
+  video.pause();ensureAudio();
+  const wpx=+$('res').value;
+  await Promise.all(S.layers.map(l=>document.fonts.load((l.bold?'bold ':'')+'40px '+FAM[l.fam],l.t).catch(()=>0)));
+  exporting=true;
+  const[ew,eh]=expDims(wpx);cv.width=ew;cv.height=eh;
+  try{
+    const types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'];
+    const mime=types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+    const ext=mime.startsWith('video/mp4')?'mp4':'webm';
+    video.currentTime=S.start;
+    await Promise.race([once(video,'seeked'),new Promise(r=>setTimeout(r,800))]);
+    const stream=cv.captureStream(30);
+    if(dest)dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+    const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:8e6}:{videoBitsPerSecond:8e6});
+    const ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+    const done=new Promise(r=>rec.onstop=r);
+    if(spk)spk.gain.value=0;
+    rec.start();await video.play();
+    await new Promise(res=>{const f=()=>{
+      const ct=video.currentTime-S.start;
+      if(onProg)onProg(Math.min(100,ct/S.dur*100));
+      if(ct>=S.dur||video.ended)res();else requestAnimationFrame(f)};f()});
+    video.pause();rec.stop();await done;
+    return{blob:new Blob(ch,{type:mime||'video/webm'}),mime,ext};
+  }finally{
+    exporting=false;applySize();
+    if(spk)spk.gain.value=1;applyAudio();
+    video.currentTime=S.start;
+  }
+}
+$('exp').onclick=async()=>{
+  if(!S.has||exporting)return;
+  if(typeof MediaRecorder==='undefined'){say(T('norec'));return}
+  $('exp').disabled=true;$('prog').style.display='block';say(T('recing'));
+  try{
+    const o=await renderExport(p=>{$('prog').firstChild.style.width=p+'%'});
+    const fn='my-video.'+o.ext,url=URL.createObjectURL(o.blob);
+    $('outv').src=url;$('dlink').href=url;$('dlink').download=fn;$('ov').classList.add('on');$('reopen').hidden=false;
+    window._file=new File([o.blob],fn,{type:(o.mime||'video/webm').split(';')[0]});
+    $('share').hidden=!(navigator.canShare&&navigator.canShare({files:[window._file]}));
+    say(T(o.ext==='mp4'?'donemp4':'donewebm'));
+  }catch(err){
+    say(T('expfail')+((err&&err.message)||T('unknown')));
+  }finally{$('exp').disabled=false;$('prog').style.display='none'}
+};
+$('aprev').onclick=()=>{const l=cur();if(!S.has||!l)return;ensureAudioSafe();video.currentTime=S.start+(l.s||0);video.play()};
+$('expTop').onclick=()=>{goTab('export');$('exp').click()};
+$('share').onclick=()=>{if(window._file)navigator.share({files:[window._file]}).catch(()=>{})};
+$('dlink').addEventListener('click',async ev=>{
+  if(!(window.claude&&claude.use))return;
+  ev.preventDefault();
+  try{const d=await claude.use('downloads');if(!d||!window._file){say(T('nodl'));return}
+    const buf=new Uint8Array(await window._file.arrayBuffer());await d.save({filename:window._file.name,data:buf});say(T('savedf'))}
+  catch(e){say(T('savefail'))}
+});
+$('cx').onclick=()=>{const l=cur();if(l)l.x=.5};
+$('cy').onclick=()=>{const l=cur();if(l)l.y=.5};
+$('cc').onclick=()=>{const l=cur();if(l){l.x=.5;l.y=.5}};
+$('gridb').onclick=()=>{S.grid=!S.grid;$('gridb').classList.toggle('on',S.grid)};
+
+/* ---------- menu ---------- */
+function tbPlace(){const t=$('tblock'),h=CT==='bulk'?$('btbhost'):$('sec-clip');if(t.parentNode!==h)h.appendChild(t);t.hidden=CT==='bulk'?false:!S.has}
+function goTab(t){if(CT==='bulk'&&t!=='bulk')bLeave();if(t==='bulk'&&CT!=='bulk')bEnter();CT=t;if(t!=='bulk')$('btabs').hidden=true;tbPlace();$$('.menu [data-tab]').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));$$('.sec').forEach(x=>x.classList.toggle('on',x.id==='sec-'+t));if(t==='bulk')renderBulk()}
+$$('.menu [data-tab]').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
+$$('.menu [data-prompt]').forEach(b=>b.onclick=()=>openPrompt(b.dataset.prompt));
+
+/* ---------- theme / overlays ---------- */
+const root=document.documentElement;
+const SUN='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function setTheme(t,save){root.dataset.theme=t;$('theme').innerHTML=t==='dark'?SUN:MOON;if(save)try{localStorage.setItem('lh-theme',t)}catch(e){}}
+let t0=null;try{t0=localStorage.getItem('lh-theme')}catch(e){}
+setTheme(t0||'dark');
+$('theme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark',true);
+function closeOv(){$('ov').classList.remove('on');$('outv').pause()}
+$('closeov').onclick=closeOv;$('reopen').onclick=()=>$('ov').classList.add('on');
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeOv()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeOv();$('ov3').classList.remove('on');$('ov2').classList.remove('on')}});
+
+/* ---------- aspect ratio / fonts / undo (unchanged logic) ---------- */
+const ARS={'9:16':[9,16],'16:9':[16,9],'1:1':[1,1],'4:5':[4,5]};
+S.arKey='9:16';S.ar=ARS['9:16'];
+function applySize(){const[w,h]=S.ar,Lp=960;if(h>=w){cv.height=Lp;cv.width=Math.round(Lp*w/h)}else{cv.width=Lp;cv.height=Math.round(Lp*h/w)}fitFrame()}
+function expDims(s){const[w,h]=S.ar;return w>=h?[Math.round(s*w/h),s]:[s,Math.round(s*h/w)]}
+function fitFrame(){const st=$('stage'),[w,h]=S.ar;const aw=Math.max(120,st.clientWidth-34),ah=Math.max(160,innerHeight*(innerWidth>=900?.68:.46));const sc=Math.min(aw/w,ah/h);frame.style.width=Math.floor(w*sc)+'px';frame.style.height=Math.floor(h*sc)+'px'}
+function setAR(k){S.arKey=k;S.ar=ARS[k];applySize();$$('.ars button').forEach(b=>b.classList.toggle('on',b.dataset.ar===k))}
+$$('.ars button').forEach(b=>b.onclick=()=>setAR(b.dataset.ar));
+addEventListener('resize',fitFrame);
+[['bB','bold'],['bI','italic'],['bU','underline'],['bL','bullet']].forEach(([i,p])=>$(i).onclick=()=>{const l=cur();if(!l)return;l[p]=!l[p];$(i).classList.toggle('on',l[p]);if(p==='bold')loadFont(l.fam,l.t)});
+
+const FONTS=[['serif','f_serif',1],['sans','f_sans',1],['bnserif','f_bnserif',1],['bnsans','f_bnsans',1]];
+function rebuildFonts(){const sel=$('lfam'),v=sel.value;sel.innerHTML='';FONTS.forEach(([k,n,isKey])=>{const o=document.createElement('option');o.value=k;o.textContent=isKey?T(n):n;o.style.fontFamily=FAM[k];sel.appendChild(o)});if(FAM[v])sel.value=v}
+function addFontOpt(k,n,css){FAM[k]=css;if(!FONTS.some(f=>f[0]===k))FONTS.push([k,n,0]);rebuildFonts()}
+function applyFont(k){const l=cur();if(l){l.fam=k;loadFont(k,l.t)}$('lfam').value=k}
+const fmsg=t=>$('fmsg').textContent=t;
+function addGoogle(name,single){return new Promise(res=>{
+  const k='g_'+name.replace(/\W+/g,'_');if(FAM[k]){res(k);return}
+  const l=document.createElement('link');l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(name).replace(/%20/g,'+')+(single?'':':wght@400;700')+'&display=swap';
+  l.onload=async()=>{try{const r=await document.fonts.load('40px "'+name+'"','Aঅ');if(r.length){FAM[k]='"'+name+'",sans-serif';res(k)}else res(null)}catch(e){res(null)}};
+  l.onerror=()=>{l.remove();single?res(null):addGoogle(name,true).then(res)};
+  document.head.appendChild(l)})}
+[['Inter'],['Poppins'],['Montserrat'],['Oswald'],['Playfair Display'],['Bebas Neue',1],['Anton',1],['Lobster',1],['Pacifico',1],['Hind Siliguri'],['Baloo Da 2'],['Tiro Bangla',1],['Atma'],['Anek Bangla']].reduce((p,[n,s])=>p.then(()=>addGoogle(n,s).then(k=>{if(k)addFontOpt(k,n,FAM[k])})),Promise.resolve());
+$('gfadd').onclick=async()=>{const n=$('gfname').value.trim();if(!n)return;fmsg(T('searching'));const k=await addGoogle(n,false);if(k){addFontOpt(k,n,FAM[k]);applyFont(k);fmsg(T('fadded',n));$('gfname').value=''}else fmsg(T('fnone'))};
+$('fontfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';
+  try{const n=f.name.replace(/\.[^.]+$/,'').replace(/[^\w\- ]/g,'').trim()||'MyFont';const face=new FontFace(n,await f.arrayBuffer());await face.load();document.fonts.add(face);
+    const k='u_'+n.replace(/\W+/g,'_');addFontOpt(k,n,'"'+n+'",sans-serif');applyFont(k);fmsg(T('fup'))}
+  catch(err){fmsg(T('ffail'))}};
+
+let HS=[],hx=-1,htm=null;
+const stateJ=()=>JSON.stringify({L:S.layers.map(({_b,...r})=>r),sel:S.sel,dark:S.dark,fade:S.fade,mute:S.mute,dur:S.dur,start:S.start,ar:S.arKey});
+function updUR(){$('undo').disabled=hx<=0;$('redo').disabled=hx>=HS.length-1}
+function pushH(){const j=stateJ();if(HS[hx]===j)return;HS=HS.slice(0,hx+1);HS.push(j);if(HS.length>80){HS.shift()}hx=HS.length-1;updUR()}
+function commit(){clearTimeout(htm);htm=setTimeout(pushH,300)}
+function restore(j){const o=JSON.parse(j);S.layers=o.L;S.sel=Math.min(o.sel,o.L.length-1);S.dark=o.dark;S.fade=o.fade;S.mute=o.mute;applyAudio();
+  if(S.has){S.dur=Math.min(o.dur,S.vd);S.start=o.start;syncClip();video.currentTime=S.start}
+  setAR(o.ar);$('dark').value=Math.round(o.dark*100);$('darkv').textContent=Math.round(o.dark*100)+'%';$('fade').checked=o.fade;$('mute').checked=o.mute;renderLayers();fillPanel()}
+function goH(d){clearTimeout(htm);pushH();const n=hx+d;if(n<0||n>=HS.length)return;hx=n;restore(HS[hx]);updUR()}
+$('undo').onclick=()=>goH(-1);$('redo').onclick=()=>goH(1);
+['input','change'].forEach(t=>document.addEventListener(t,commit));
+document.addEventListener('pointerup',commit);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button,label.btn'))commit()});
+video.addEventListener('loadedmetadata',()=>setTimeout(commit,60));
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const m=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
+  if(m&&k==='z'){e.preventDefault();goH(e.shiftKey?1:-1)}else if(m&&k==='y'){e.preventDefault();goH(1)}});
+
+/* ---------- new project ---------- */
+function resetAll(){
+  video.pause();if(video.src)URL.revokeObjectURL(video.src);video.removeAttribute('src');video.load();
+  Object.assign(S,{dur:5,start:0,dark:.55,fade:true,mute:true,vd:0,layers:[],sel:-1,has:false,grid:false,curFile:null});
+  rmMusic();applyAudio();
+  $('mute').checked=true;$('fade').checked=true;$('dark').value=55;$('darkv').textContent='55%';$('gridb').classList.remove('on');
+  $('tstart').max=0;$('tstart').value=0;$('tdur').max=6;$('tdur').value=5;$('tstartv').textContent='0s';$('tdurv').textContent='5s';
+  $('drop').style.display='';['play','scrub','exp','savelib'].forEach(i=>$(i).disabled=true);
+  const fn=$('fname');fn.dataset.i18n='nofile';fn.textContent=T('nofile');
+  $('reopen').hidden=true;$('ov').classList.remove('on');$('ov2').classList.remove('on');
+  $('scrub').value=0;$('tm').textContent='0.0 / 5.0s';$('play').textContent='▶';
+  const m=$('msg');m.dataset.i18n='expinfo';m.textContent=T('expinfo');$('prog').style.display='none';
+  setAR('9:16');renderLayers();fillPanel();goTab('clip');HS=[];hx=-1;pushH()}
+$('newp').onclick=()=>$('ov2').classList.add('on');
+$('rstno').onclick=()=>$('ov2').classList.remove('on');
+$('rst').onclick=resetAll;
+$('ov2').addEventListener('click',e=>{if(e.target===$('ov2'))$('ov2').classList.remove('on')});
+
+/* ---------- library (IndexedDB) ---------- */
+let idb=null,LIB=[],VIEW='grid',bf=false,pvId=null;
+try{VIEW=localStorage.getItem('lh-view')||'grid'}catch(e){}
+const pv=new Audio();
+const rq=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+function openDB(){return new Promise(ok=>{try{const r=indexedDB.open('lh-editor',1);r.onupgradeneeded=()=>r.result.createObjectStore('lib',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>{idb=r.result;ok(true)};r.onerror=()=>ok(false)}catch(e){ok(false)}})}
+const store=m=>idb.transaction('lib',m).objectStore('lib');
+const libMsg=t=>{const e=$('libmsg');e.removeAttribute('data-i18n');e.textContent=t};
+function fmtDur(s){if(!s||!isFinite(s))return '';const m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+String(x).padStart(2,'0')}
+function mediaMeta(blob,type){return new Promise(res=>{
+  const el=document.createElement(type==='video'?'video':'audio');el.muted=true;el.preload='auto';el.playsInline=true;
+  const url=URL.createObjectURL(blob);let done=false,tried=false;
+  const fin=v=>{if(done)return;done=true;URL.revokeObjectURL(url);el.removeAttribute('src');res(v)};
+  setTimeout(()=>fin(null),8000);
+  el.onerror=()=>{if(!tried&&blob.size<80e6){tried=true;const fr=new FileReader();fr.onload=()=>{el.src=fr.result};fr.readAsDataURL(blob)}else fin(null)};
+  if(type==='audio'){el.onloadedmetadata=()=>fin({dur:el.duration});el.src=url;return}
+  el.onloadedmetadata=()=>{try{el.currentTime=Math.min(.3,(el.duration||1)/2)}catch(e){}};
+  el.onseeked=()=>{try{
+    const w=el.videoWidth,h=el.videoHeight;if(!w){fin({dur:el.duration});return}
+    const k=Math.min(1,240/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
+    c.getContext('2d').drawImage(el,0,0,c.width,c.height);fin({dur:el.duration,thumb:c.toDataURL('image/jpeg',.7)})
+  }catch(e){fin({dur:el.duration})}};
+  el.src=url;
+})}
+async function libLoad(){
+  try{if(!idb&&!await openDB()){libMsg(T('libno'));return}
+    LIB=(await rq(store('readonly').getAll())).sort((a,b)=>b.added-a.added);renderLib();backfill()}catch(e){libMsg(T('libno'))}
+}
+async function backfill(){
+  if(bf)return;bf=true;
+  for(const r of LIB.filter(x=>!x.metaDone)){
+    const m=await mediaMeta(fixBlob(r.blob,r.name),r.type);
+    r.dur=m?m.dur:0;if(m&&m.thumb)r.thumb=m.thumb;r.metaDone=1;
+    try{await rq(store('readwrite').put(r))}catch(e){}
+    renderLib();
+  }
+  bf=false;
+}
+async function libAdd(items,type){
+  try{if(!idb&&!await openDB()){libMsg(T('libno'));return}
+    for(const it of items){
+      const nm=it.name||'file',b=fixBlob(it.blob||it,nm),t=type||(b.type||'').split('/')[0];
+      if(t!=='video'&&t!=='audio')continue;
+      const m=await mediaMeta(b,t);
+      await rq(store('readwrite').add({name:nm,type:t,blob:b,size:b.size,added:Date.now(),dur:m?m.dur:0,thumb:(m&&m.thumb)||'',metaDone:1}));
+    }
+    libMsg(T('saved'));libLoad()}catch(e){libMsg(T('libno'))}
+}
+async function libDel(id){try{await rq(store('readwrite').delete(id));libLoad()}catch(e){}}
+function useItem(r){if(r.type==='video'){loadFile(r.blob,r.name);goTab('clip')}else setMusic(r.blob,r.name)}
+function previewAudio(r){
+  if(pvId===r.id&&!pv.paused){pv.pause();pvId=null;renderLib();return}
+  pv.src=URL.createObjectURL(fixBlob(r.blob,r.name));pvId=r.id;pv.play().catch(()=>{});pv.onended=()=>{pvId=null;renderLib()};renderLib();
+}
+function mkBtn(t,f){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;return b}
+function mkThumb(r){
+  const t=document.createElement('div');t.className='lth'+(r.type==='audio'?' aud':'');
+  if(r.thumb)t.style.backgroundImage='url('+r.thumb+')';else t.textContent=r.type==='audio'?'🎵':'🎬';
+  if(r.dur){const d=document.createElement('span');d.className='dur';d.textContent=fmtDur(r.dur);t.appendChild(d)}
+  t.onclick=()=>useItem(r);return t;
+}
+function mkActions(r){
+  const d=document.createElement('div');d.className='ac';
+  d.appendChild(mkBtn(T('use'),()=>useItem(r)));
+  if(r.type==='audio')d.appendChild(mkBtn(pvId===r.id&&!pv.paused?'⏸':'▶',()=>previewAudio(r)));
+  const x=mkBtn('✕',()=>libDel(r.id));x.setAttribute('aria-label','Delete');d.appendChild(x);return d;
+}
+function mkItem(r){
+  const grid=VIEW==='grid',d=document.createElement('div');d.className=grid?'lcard':'lrow';
+  const nm=document.createElement('div');nm.className='nm';nm.textContent=r.name;nm.title=r.name;
+  const mt=document.createElement('div');mt.className='mt';mt.textContent=[(grid?'':fmtDur(r.dur)),(r.size/1048576).toFixed(1)+'MB'].filter(Boolean).join(' · ');
+  if(grid){d.append(mkThumb(r),nm,mt,mkActions(r))}
+  else{const inf=document.createElement('div');inf.className='inf';inf.append(nm,mt);d.append(mkThumb(r),inf,mkActions(r))}
+  return d;
+}
+function renderLib(){
+  $$('.vt button').forEach(b=>b.classList.toggle('on',b.dataset.v===VIEW));
+  [['libv','video'],['liba','audio']].forEach(([box,type])=>{
+    const el=$(box);el.innerHTML='';el.className='lst'+(VIEW==='grid'?' grid':'');
+    const rows=LIB.filter(r=>r.type===type);
+    if(!rows.length){const p=document.createElement('p');p.className='hint';p.textContent=T('empty');el.appendChild(p)}
+    rows.forEach(r=>el.appendChild(mkItem(r)));
+  });
+  $('nv').textContent='('+LIB.filter(r=>r.type==='video').length+')';$('na').textContent='('+LIB.filter(r=>r.type==='audio').length+')';
+  renderBulk();
+}
+$$('.vt button').forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;try{localStorage.setItem('lh-view',VIEW)}catch(e){}renderLib()});
+$('addv').onchange=e=>{libAdd([...e.target.files],'video');e.target.value=''};
+$('adda').onchange=e=>{libAdd([...e.target.files],'audio');e.target.value=''};
+$('savelib').onclick=()=>{if(S.curFile)libAdd([{blob:S.curFile,name:S.curName}],'video')};
+
+/* ---------- bulk create ---------- */
+let CT='clip',BASE=null,B={act:null,li:0,scope:'one',tok:0,live:false,mode:'bulk',cur:null},BI={},bPrev=false;
+let BSEL=[],BQ={jobs:[],next:0,res:[],run:false,stop:false},bulkBusy=false;
+const bmsg=t=>{$('bmsg').textContent=t};
+function bcount(){$('bcnt').textContent='('+BSEL.length+')'}
+function setBgo(){$('bgo').textContent=(BQ.next>0&&BQ.next<BQ.jobs.length)?T('bnextb'):T('bgo')}
+function renderBulk(){
+  const el=$('blist');el.innerHTML='';
+  const vids=LIB.filter(r=>r.type==='video');
+  BSEL=BSEL.filter(id=>vids.some(r=>r.id===id));
+  if(!vids.length){const p=document.createElement('p');p.className='hint';p.textContent=T('bnolib');el.appendChild(p)}
+  vids.forEach(r=>{
+    const d=document.createElement('label');d.className='lrow';
+    const c=document.createElement('input');c.type='checkbox';c.checked=BSEL.includes(r.id);
+    c.onchange=()=>{
+      if(bulkBusy){renderBulk();return}
+      if(!c.checked){bRemove(r.id);return}
+      const was=B.live&&B.mode==='bulk';BSEL=BSEL.concat(r.id);bGoLive();renderBulk();
+      if(!was||!BSEL.includes(B.act)||BSEL.length===1)bShow(r.id)};
+    const th=mkThumb(r);th.onclick=e=>{e.preventDefault();bSingle(r.id)};th.style.cursor='pointer';if((B.live?B.act:B.cur)===r.id&&BSEL.concat(B.cur).includes(r.id))d.style.borderColor='var(--acc)';
+    const inf=document.createElement('div');inf.className='inf';
+    const nm=document.createElement('div');nm.className='nm';nm.textContent=r.name;
+    const mt=document.createElement('div');mt.className='mt';mt.textContent=[fmtDur(r.dur),(r.size/1048576).toFixed(1)+'MB'].filter(Boolean).join(' · ');
+    inf.onclick=e=>{e.preventDefault();bSingle(r.id)};inf.style.cursor='pointer';inf.append(nm,mt);d.append(c,th,inf);
+    if(BSEL.includes(r.id)){const x=document.createElement('button');x.type='button';x.textContent='✕';x.title=T('brmt');x.style.padding='4px 9px';x.onclick=e=>{e.preventDefault();bRemove(r.id)};d.appendChild(x)}
+    el.appendChild(d);
+  });
+  bcount();bEd();
+}
+$('bsall').onclick=()=>{if(bulkBusy)return;BSEL=LIB.filter(r=>r.type==='video').map(r=>r.id);if(BSEL.length){bGoLive();renderBulk();bShow(BSEL[0])}else renderBulk()};
+$('bsnone').onclick=()=>{if(bulkBusy)return;BSEL=[];B.act=null;bGoSingle();renderBulk()};
+$('bstop').onclick=()=>{BQ.stop=true};
+
+/* ---------- per-footage editor ---------- */
+const bit=id=>BI[id]||(BI[id]={texts:[],ov:{}});
+const bcp=l=>Object.assign({},l);
+function bSnap(){BASE={layers:S.layers.map(bcp),start:S.start,dur:S.dur,dark:S.dark,fade:S.fade};if(!BASE.layers.length)BASE.layers.push(newLayer())}
+function bGoLive(){if(!B.live){bSnap();B.live=true}B.mode='bulk'}
+function bGoSingle(){if(B.live&&!bulkBusy){bApply(null);B.live=false}B.mode='single'}
+function bEnter(){
+  if(!bulkBusy&&B.mode==='bulk'&&BSEL.length&&!B.live){bGoLive();if(!BSEL.includes(B.act))B.act=BSEL[0];bShow(B.act);return}
+  bEd();
+}
+function bLeave(){if(bulkBusy)return;if(B.live){bApply(null);B.live=false}}
+async function bSingle(id){
+  const rec=LIB.find(r=>r.id===id);if(!rec||bulkBusy)return;
+  bGoSingle();B.cur=id;const tk=++B.tok;bPrev=true;
+  try{await bulkLoad(rec,S.dur||5)}catch(e){bmsg(T('bfail'))}
+  bPrev=false;if(tk!==B.tok)return;
+  if(S.has)video.currentTime=S.start+.001;renderBulk();
+}
+function bRemove(id){
+  const i=BSEL.indexOf(id);if(i<0||bulkBusy)return;
+  BSEL=BSEL.filter(x=>x!==id);
+  if(!BSEL.length){B.act=null;bGoSingle();renderBulk();return}
+  renderBulk();if(B.act===id&&B.live)bShow(BSEL[Math.min(i,BSEL.length-1)]);
+}
+function bApply(it){
+  if(!BASE)return;const o=it?it.ov:{};
+  S.layers=BASE.layers.map((l,i)=>Object.assign(bcp(l),(o.layers&&o.layers[i])||{},it&&it.texts[i]!=null?{t:it.texts[i]}:{}));
+  S.sel=Math.max(0,Math.min(S.sel,S.layers.length-1));
+  S.dark=o.dark!=null?o.dark:BASE.dark;S.fade=BASE.fade;
+  S.start=o.start!=null?o.start:BASE.start;S.dur=o.dur!=null?o.dur:BASE.dur;
+  if(S.has){S.dur=Math.min(S.dur,S.vd);syncClip()}
+  $('dark').value=Math.round(S.dark*100);$('darkv').textContent=Math.round(S.dark*100)+'%';
+  S.layers.forEach(l=>loadFont(l.fam,l.t));renderLayers();fillPanel();bEff();
+}
+async function bShow(id){
+  if(bulkBusy)return;bGoLive();const it=bit(id),rec=LIB.find(r=>r.id===id);B.act=id;bEd();if(!rec)return;
+  const tk=++B.tok;bPrev=true;
+  try{await bulkLoad(rec,BASE.dur)}catch(e){bPrev=false;bmsg(T('bfail'));return}
+  bPrev=false;if(tk!==B.tok)return;
+  bApply(it);if(S.has)video.currentTime=S.start+.001;renderBulk();
+}
+function bEd(){
+  const acc=$('bedacc'),show=!!(B.live&&BASE&&CT==='bulk'&&BSEL.length);
+  acc.hidden=!show;$('btabs').hidden=!show;$('bxTop').hidden=!BSEL.length;$('bxTop').disabled=bulkBusy;$('bxn').textContent=BSEL.length;
+  $('bback').hidden=!(CT==='bulk'&&BSEL.length&&!show);
+  $('addrow').hidden=show;if(!BSEL.length)B.act=null;if(!show)return;
+  if(!BSEL.includes(B.act))B.act=BSEL[0];
+  B.li=Math.max(0,Math.min(B.li,BASE.layers.length-1));
+  const tb=$('btabs');tb.innerHTML='';
+  BSEL.forEach((id,i)=>{const r=LIB.find(x=>x.id===id),it=BI[id];if(!r)return;
+    const w=document.createElement('div'),b=document.createElement('button'),x=document.createElement('button');
+    w.className='bchip'+(id===B.act?' sel':'')+(it&&(it.texts.some(q=>q!=null)||Object.keys(it.ov).length)?' mod':'');
+    b.type=x.type='button';b.textContent=(i+1)+'. '+r.name;b.title=r.name;x.className='x';x.textContent='✕';x.title=T('brmt');
+    b.onclick=()=>{bShow(id);$('bedacc').open=true};x.onclick=()=>bRemove(id);w.append(b,x);tb.appendChild(w)});
+  $$('#bscope button').forEach(x=>x.classList.toggle('on',x.dataset.s===B.scope));
+  $('bhsc').textContent=T(B.scope==='all'?'bhsall':'bhsone');
+  const it=bit(B.act),rec=LIB.find(r=>r.id===B.act);
+  const st=it.ov.start!=null?it.ov.start:BASE.start,du=it.ov.dur!=null?it.ov.dur:BASE.dur,dk=it.ov.dark!=null?it.ov.dark:BASE.dark;
+  $('bst').max=Math.max(0,((rec&&rec.dur)||60)-du).toFixed(1);$('bst').value=st;$('bstv').textContent=(+st).toFixed(1)+'s';
+  $('bdu').value=du;$('bduv').textContent=(+du).toFixed(1)+'s';$('bdk').value=Math.round(dk*100);$('bdkv').textContent=Math.round(dk*100)+'%';
+}
+function bset(k,val,li){
+  if(bulkBusy||!B.live||!B.act)return;li=li==null?Math.max(0,S.sel):li;
+  const all=B.scope==='all',it=bit(B.act);
+  if(k==='text'){(all?BSEL:[B.act]).forEach(id=>bit(id).texts[li]=val)}
+  else if(k==='start'||k==='dur'||k==='dark'){if(all){BASE[k]=val;BSEL.forEach(id=>delete bit(id).ov[k])}else it.ov[k]=val}
+  else if(all){BASE.layers[li][k]=val;BSEL.forEach(id=>{const o=bit(id).ov.layers;if(o&&o[li])delete o[li][k]})}
+  else{const o=it.ov.layers=it.ov.layers||{};(o[li]=o[li]||{})[k]=val}
+  bApply(it);if(S.has)video.currentTime=S.start+.001;bEd();
+}
+function bEff(){B.eff=S.layers.map(l=>JSON.stringify(l,(k,v)=>k[0]==='_'?undefined:v))}
+setInterval(()=>{
+  if(!B.live||bulkBusy||!B.eff||CT!=='bulk'||!B.act)return;
+  if(S.layers.length!==B.eff.length){bApply(bit(B.act));return}
+  for(let i=0;i<S.layers.length;i++){const a=JSON.parse(B.eff[i]),c=S.layers[i];
+    for(const k in a)if(c[k]!==a[k]){bset(k==='t'?'text':k,c[k],i);return}}
+},120);
+$('bscope').onclick=e=>{const b=e.target.closest('button');if(b){B.scope=b.dataset.s;bEd()}};
+$('bst').oninput=e=>bset('start',+e.target.value);
+$('bdu').oninput=e=>bset('dur',+e.target.value);
+$('bdk').oninput=e=>bset('dark',e.target.value/100);
+$('breset').onclick=()=>{if(!B.act)return;BI[B.act]={texts:[],ov:{}};bApply(BI[B.act]);if(S.has)video.currentTime=S.start+.001;bEd()};
+$('bfill').onclick=()=>{
+  if(!BSEL.length){bmsg(T('bnone'));return}
+  const raw=$('btext').value.trim();if(!raw)return;
+  const texts=(/^\s*---\s*$/m.test(raw)?raw.split(/^\s*---\s*$/m):raw.split('\n')).map(x=>x.trim()).filter(Boolean);
+  BSEL.forEach((id,i)=>bit(id).texts[0]=texts[i%texts.length]);
+  if(B.act)bApply(bit(B.act));bEd();bmsg(T('bfilled'));
+};
+$('bexp1').onclick=()=>{if(B.act)bStart([B.act])};
+$('bxTop').onclick=()=>{bStart(null);goTab('bulk')};
+$('bback').onclick=()=>{bGoLive();if(!BSEL.includes(B.act))B.act=BSEL[0];bShow(B.act)};
+$('brm').onclick=()=>{if(B.act)bRemove(B.act)};
+function bulkLoad(rec,keepDur){return new Promise((res,rej)=>{
+  const t=setTimeout(()=>{video.removeEventListener('loadeddata',ok);rej(new Error('timeout'))},20000);
+  const bad=()=>{clearTimeout(t);video.removeEventListener('loadeddata',ok);rej(new Error('load'))};
+  function ok(){clearTimeout(t);video.removeEventListener('error',bad);S.start=0;S.dur=Math.min(keepDur,S.vd);syncClip();res()}
+  video.addEventListener('loadeddata',ok,{once:true});video.addEventListener('error',bad,{once:true});
+  loadFile(rec.blob,rec.name);
+})}
+function addResult(name,out,err){
+  const d=document.createElement('div');d.className='lrow';
+  const inf=document.createElement('div');inf.className='inf';
+  const nm=document.createElement('div');nm.className='nm';inf.appendChild(nm);
+  if(out){
+    const fn=(BQ.next+1)+'-'+name.replace(/\.[^.]+$/,'')+'.'+out.ext,url=URL.createObjectURL(out.blob);
+    nm.textContent=fn;nm.title=fn;
+    const a=document.createElement('a');a.className='pri';a.textContent=T('dl');a.href=url;a.download=fn;a.style.padding='6px 12px';a.style.fontSize='13px';
+    BQ.res.push({fn,url});d.append(inf,a);$('bdl').hidden=false;
+  }else{nm.textContent=name+' — '+T('bfail')+(err&&err.message?' ('+err.message+')':'');d.appendChild(inf)}
+  $('bres').appendChild(d);
+}
+$('bdl').onclick=()=>BQ.res.forEach((r,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=r.url;a.download=r.fn;document.body.appendChild(a);a.click();a.remove()},i*500));
+async function bStart(only){
+  if(BQ.run||exporting)return;
+  if(typeof MediaRecorder==='undefined'){bmsg(T('norec'));return}
+  if(!B.live)bSnap();
+  if(only||BQ.next>=BQ.jobs.length){
+    const ids=only||BSEL.filter(id=>LIB.some(r=>r.id===id));
+    if(!ids.length){bmsg(T('bnone'));return}
+    BQ.res.forEach(r=>URL.revokeObjectURL(r.url));
+    BQ={jobs:ids.map(id=>({rec:LIB.find(r=>r.id===id),it:bit(id)})),next:0,res:[],run:false,stop:false};
+    $('bres').innerHTML='';$('bdl').hidden=true;
+  }
+  BQ.run=true;BQ.stop=false;bulkBusy=true;$('bgo').disabled=true;$('bexp1').disabled=true;$('bxTop').disabled=true;$('bstop').hidden=false;$('exp').disabled=true;$('prog').style.display='none';$('bprog').style.display='block';
+  const end=only?BQ.jobs.length:Math.min(BQ.jobs.length,BQ.next+(+$('bn').value||5));
+  let done=0;
+  try{
+    while(BQ.next<end&&!BQ.stop){
+      const j=BQ.jobs[BQ.next];bmsg(T('bprog',BQ.next+1,BQ.jobs.length,j.rec.name));$('bprog').firstChild.style.width='0%';
+      try{
+        await bulkLoad(j.rec,BASE.dur);
+        bApply(j.it);
+        const out=await renderExport(p=>{$('bprog').firstChild.style.width=p+'%'});
+        addResult(j.rec.name,out);
+      }catch(e){addResult(j.rec.name,null,e)}
+      BQ.next++;done++;
+    }
+  }finally{
+    bulkBusy=false;BQ.run=false;$('bgo').disabled=false;$('bexp1').disabled=false;$('bxTop').disabled=false;$('bstop').hidden=true;$('exp').disabled=!S.has;$('bprog').style.display='none';
+    bApply(B.live&&CT==='bulk'&&B.act?bit(B.act):null);if(S.has)video.currentTime=S.start+.001;setBgo();
+    if(CT==='bulk')bEnter();else bEd();
+  }
+  bmsg(BQ.stop?T('bstopped'):BQ.next>=BQ.jobs.length?T('bdone',BQ.jobs.length):T('bnext',done,BQ.jobs.length-BQ.next));
+}
+$('bgo').onclick=()=>bStart(null);
+
+/* ---------- prompt popup ---------- */
+const PM={type:'hook'};
+const gp=id=>$(id).textContent.trim();
+function openPrompt(type){
+  PM.type=type;$('pttl').textContent=T('p_'+type);
+  const th=type==='thread';$('pextra').hidden=!th;$('pboth').disabled=!th;
+  if(!th&&$('plang').value==='both')$('plang').value='bn';
+  $('ai').hidden=true;$('pmsg').textContent='';$('ov3').classList.add('on');$('ptopic').focus();
+}
+function buildPrompt(){
+  const type=PM.type;let lang=$('plang').value;const th=type==='thread';
+  if(!th&&lang==='both'){lang='bn'}
+  const topic=$('ptopic').value.trim(),tone=$('ptone').value.trim()||'casual, friendly';let p;
+  if(type==='hook'){
+    p=gp('p_hook');
+    if(lang==='en')p=p.replace('Bengali-speaking viewers','English-speaking viewers (USA)').replace('(do not use Banglish or overly complex jargon)','(American English, no overly complex jargon)');
+    p=p.replace('[TOPIC_HERE]',topic)+'\n\nOutput language: '+(lang==='en'?'natural American English.':'Bangla.');
+  }else if(th){
+    p=gp('p_thread').split('[TOPIC_HERE]').join(topic).replace('[TONE: e.g. casual banter / funny / emotional / thought-provoking]',tone).replace('[TONE_HERE]',tone).replace('[AUDIENCE / PLATFORM / SPECIAL INSTRUCTIONS]',$('pctx').value.trim()||'Facebook, beginner audience');
+    p+='\nOutput language: '+({bn:'Bangla package only (skip the USA English package).',en:'USA English package only (skip the Bangla package).',both:'Both Bangla and USA English packages.'}[lang]);
+  }else{
+    p=gp('p_remix').replace('Now begin with Step 1.','Language already chosen: '+(lang==='en'?'2 (American English)':'1 (বাংলা)')+'. Skip Step 1 and Step 2.\nTopic: '+topic+'\nNow write the output for this topic (Step 3), then continue with Step 4.');
+  }
+  return p;
+}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t)}
+  catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+}
+$('pcopy').onclick=async()=>{
+  if(!$('ptopic').value.trim()){$('pmsg').textContent=T('needtopic');$('ptopic').focus();return}
+  await copyText(buildPrompt());$('pmsg').textContent=T('copied');$('ai').hidden=false;
+};
+['ptopic','plang','ptone','pctx'].forEach(i=>$(i).addEventListener('input',()=>{$('ai').hidden=true;$('pmsg').textContent=''}));
+$('closep').onclick=()=>$('ov3').classList.remove('on');
+$('ov3').addEventListener('click',e=>{if(e.target===$('ov3'))$('ov3').classList.remove('on')});
+
+/* ---------- accordion + PWA ---------- */
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.acc')||!d.open)return;const sec=d.parentElement;[...sec.children].forEach(x=>{if(x!==d&&x.matches('details.acc'))x.open=false})},true);
+$$('.sec').forEach(sec=>[...sec.children].filter(x=>x.matches('details.acc[open]')).slice(1).forEach(x=>x.open=false));
+let DP=null;const STAND=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e});
+addEventListener('appinstalled',()=>{$('pwa').hidden=true});
+if(!STAND)$('pwa').hidden=false;
+$('pwa').onclick=async()=>{
+  if(DP){DP.prompt();try{await DP.userChoice}catch(e){}DP=null;return}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  $('pwahint').textContent=T(ios?'pwaios':'pwaoth');$('ov4').classList.add('on');
+};
+$('pwaok').onclick=()=>$('ov4').classList.remove('on');
+$('ov4').addEventListener('click',e=>{if(e.target===$('ov4'))$('ov4').classList.remove('on')});
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ---------- language ---------- */
+function applyLang(){
+  document.documentElement.lang=L;
+  $$('[data-i18n]').forEach(e=>e.textContent=T(e.dataset.i18n));
+  $$('[data-ph]').forEach(e=>e.placeholder=T(e.dataset.ph));
+  $$('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+  rebuildFonts();renderLayers();renderLib();bcount();setBgo();
+  if($('ov3').classList.contains('on'))$('pttl').textContent=T('p_'+PM.type);
+  fillPanel();
+}
+$$('[data-l]').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('lh-lang',L)}catch(e){}applyLang()});
+
+setAR('9:16');pushH();applyLang();libLoad();tbPlace();
+{const f=$('pc').cloneNode(true);f.id='pc2';f.classList.add('m');document.querySelector('.foot').prepend(f)}
+</script>
+</body>
+</html>
