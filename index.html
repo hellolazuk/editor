@@ -2,17 +2,19 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<title>Video Editor</title>
+<title>ভিডিও এডিটর — রিলস স্টুডিও</title>
 <meta name="theme-color" content="#0b0e13">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="description" content="Free reels video editor — text overlays, bulk create and export.">
+<meta name="description" content="ফ্রি রিলস ভিডিও এডিটর — টেক্সট ওভারলে, বাল্ক তৈরি আর এক্সপোর্ট।">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Video Editor">
+<meta name="apple-mobile-web-app-title" content="ভিডিও এডিটর">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla&display=swap">
 <style>
 :root{--bg:#080b11;--b1:rgba(245,185,66,.16);--b2:rgba(108,140,255,.2);--glass:rgba(22,29,42,.58);--field:rgba(255,255,255,.07);--hover:rgba(255,255,255,.13);--ink:#eef1f6;--mute:#9aa4b7;--line:rgba(255,255,255,.13);--acc:#f5b942;--accx:#1a1203;--shadow:0 12px 40px rgba(0,0,0,.45);color-scheme:dark;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -148,12 +150,100 @@ html{-webkit-text-size-adjust:100%}*{-webkit-tap-highlight-color:transparent}but
 .pwa{display:inline-flex;gap:6px;align-items:center;font-weight:700;color:var(--acc);border-color:var(--acc)}
 @media(max-width:899px){body{overscroll-behavior-y:contain}.menu button{padding:11px 14px}button,.btn,select{min-height:40px}input[type=text],input[type=number],select,textarea{font-size:16px}.btabs{-webkit-overflow-scrolling:touch}.stage{padding:12px}}
 @media(max-width:520px){.top{gap:8px;padding:8px 10px}.mark{width:34px;height:34px}.brand>span:last-child{display:none}.top nav{gap:6px}.seg button{padding:6px 8px}#theme.ico{width:36px;height:36px;min-height:0}.site{white-space:nowrap}.pwa span{display:none}.pwa{padding:7px 9px;min-height:0}}
+
+/* ===== bangla ui fonts ===== */
+:root{--ui:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;--body:"Tiro Bangla","Noto Serif Bengali",Georgia,serif}
+body{font-family:var(--ui);font-size:16px}
+p,.hint,.pb,.mt,.cnt,.foot,#msg,.dv small,.drop small,.sz small{font-family:var(--body)}
+.hint{font-size:14px;line-height:1.7}
+.brand b{font:700 17px/1.15 var(--ui);letter-spacing:0}
+.brand small{font-size:12.5px}
+.menu h3{font:600 13px/1 var(--ui);letter-spacing:0;text-transform:none}
+.tag{font:600 12px/1 var(--ui);letter-spacing:0}
+h2{font-size:17px;font-weight:600}
+.menu button,button.pri,a.pri{font-weight:600}
+@media(max-width:520px){.site.ext{display:none}#tutlink{white-space:nowrap}}
+/* ===== share + size + prompt ===== */
+.shr{display:grid;gap:8px}.shr h3{margin:0;font:600 14px var(--ui)}
+.pfs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pfs button{display:grid;justify-items:center;gap:5px;padding:11px 4px;font-size:12.5px;font-weight:600;border-radius:14px}
+.pfs button .ic{width:23px;height:23px;color:var(--pc)}
+.sz{display:grid;gap:3px;text-align:left;padding:14px 16px;border-radius:16px}
+.sz b{font:600 17px var(--ui)}.sz small{color:var(--mute);font-size:13.5px}
+.sz .dm{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sz.rec{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+#pout{font:13px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:170px;direction:ltr;text-align:left}
+.ai a{display:flex;align-items:center;justify-content:center}
+
+/* ===== AI sidebar ===== */
+.kget{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.lnk{border:0;background:none;padding:0;margin-left:6px;color:var(--acc);text-decoration:underline;font:inherit;border-radius:4px;min-height:0}
+.lnk:hover:not(:disabled){background:none}
+.obox{border-top:1px solid var(--line);padding-top:12px}
+.rs{position:fixed;z-index:40;right:14px;top:84px;bottom:14px;width:min(430px,calc(100vw - 28px));display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(calc(100% + 28px));visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+.rs.on{transform:none;visibility:visible;transition:transform .25s ease}
+.rsh{display:flex;gap:8px;align-items:center;padding:12px 12px 10px 16px;border-bottom:1px solid var(--line)}
+.rst{flex:1;min-width:0}.rst b{display:block;font:600 16px/1.3 var(--ui)}
+.rst small{display:block;color:var(--mute);font:13px/1.4 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsh .ico{width:36px;height:36px}
+.rbody{flex:1;overflow:auto;padding:12px;display:grid;gap:10px;align-content:start;overscroll-behavior:contain}
+.rc{border:1px solid var(--line);background:var(--field);border-radius:14px;padding:12px;display:grid;gap:8px}
+.rch{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rch .n{font:600 13px var(--ui);color:var(--accx);background:var(--acc);border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;padding:0 7px}
+.rch .sp{flex:1}
+.rch button{padding:4px 10px;font-size:13px;border-radius:10px;min-height:0}
+.rx{font:16px/1.8 var(--body);overflow-wrap:anywhere}
+.rx b{font-family:var(--ui);font-weight:600}
+.rpre{font:14px/1.7 var(--body);color:var(--mute);padding:0 4px;overflow-wrap:anywhere}
+.rerr{border-color:#e5484d;background:rgba(229,72,77,.1)}
+.rerr .rx{font-family:var(--ui);font-size:15px}
+.live{display:flex;gap:8px;align-items:center;color:var(--mute);font:14px var(--ui);padding:2px 4px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pls .9s ease-in-out infinite alternate}
+@keyframes pls{from{opacity:.25}to{opacity:1}}
+.rft{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.rft button{flex:1;padding:9px 10px}
+.rtab{position:fixed;z-index:35;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:inline-flex;gap:7px;align-items:center;border-radius:99px;padding:10px 16px;box-shadow:var(--shadow)}
+@media(max-width:899px){.rs{left:0;right:0;top:auto;bottom:0;width:auto;height:76vh;border-radius:22px 22px 0 0;transform:translateY(105%)}.rs.on{transform:none}.rx{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.rs{transition:none}.live i{animation:none}}
+
+/* ===== AI history list + chat bar ===== */
+.rg{border:1px solid var(--line);border-radius:16px;background:var(--field);overflow:hidden}
+.rg.run{border-color:var(--acc)}
+.rgh{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border:0;background:transparent;border-radius:0;padding:11px 12px;min-height:0}
+.rgh:hover:not(:disabled){background:var(--hover)}
+.rgh .t{min-width:0;flex:1}
+.rgh .t b{display:block;font:600 14.5px/1.35 var(--ui)}
+.rgh .t small{display:block;color:var(--mute);font:13px/1.4 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rgh time{font:12px var(--ui);color:var(--mute);white-space:nowrap}
+.rgh .cv{width:16px;height:16px;transition:transform .2s}
+.rg.open .cv{transform:rotate(90deg)}
+.rg.open .rgh{border-bottom:1px solid var(--line)}
+.rga{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 0}
+.rga button{padding:5px 11px;font-size:13px;min-height:0;border-radius:10px}
+.rgb{display:grid;gap:10px;padding:10px 10px 12px}
+.rgb .rc{background:var(--glass)}
+.rempty{color:var(--mute);font:15px/1.8 var(--body);text-align:center;padding:30px 16px}
+.rft{align-items:center;justify-content:space-between}
+.rft .hint{font-size:12.5px;margin:0}
+.rft button{flex:none;padding:6px 12px;font-size:13px}
+#rtab.rtab{right:14px;bottom:0;left:auto;width:min(340px,calc(100vw - 28px));border-radius:16px 16px 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--line);border-bottom:0;box-shadow:var(--shadow);color:var(--ink);font-weight:600}
+#rtab .rdot{width:9px;height:9px;border-radius:50%;background:var(--mute);flex:none}
+#rtab.busy .rdot{background:var(--acc);animation:pls .9s ease-in-out infinite alternate}
+#rtab b{flex:1;text-align:left;font:600 15px var(--ui)}
+#rtab .rn{background:var(--acc);color:var(--accx);border-radius:99px;min-width:24px;height:22px;padding:0 7px;display:grid;place-items:center;font:600 13px var(--ui)}
+#rtab .rn:empty{display:none}
+
+/* sidebar scroll fix: flex child must be allowed to shrink */
+.rs{min-height:0}
+.rbody{min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin}
+.rbody{display:flex;flex-direction:column;gap:10px}
+.rbody>*{min-width:0;flex:none}
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="index.html" aria-label="Video Editor"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M10 10.5v5l4.5-2.5z" fill="currentColor"/><path d="M7 3.5 9 6M12 3.5 14 6M17 3.5 19 6"/></svg></span><span><b>VIDEO EDITOR</b><small data-i18n="sub">Reels Studio</small></span></a>
-  <nav><div class="seg"><button type="button" data-l="bn">বাং</button><button type="button" data-l="en">EN</button></div><button id="theme" type="button" class="ico" aria-label="Light / Dark"></button><span class="tag">FREE</span><a class="site" href="https://lazukhasan.com" target="_blank" rel="noopener">lazukhasan.com ↗</a><button id="pwa" type="button" class="site pwa" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span data-i18n="pwab">ইনস্টল</span></button></nav>
+  <a class="brand" href="index.html" aria-label="Video Editor"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M10 10.5v5l4.5-2.5z" fill="currentColor"/><path d="M7 3.5 9 6M12 3.5 14 6M17 3.5 19 6"/></svg></span><span><b>ভিডিও এডিটর</b><small data-i18n="sub">রিলস স্টুডিও</small></span></a>
+  <nav><button id="theme" type="button" class="ico" aria-label="Light / Dark"></button><span class="tag">ফ্রি</span><a class="site" href="tutorial.html" id="tutlink"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px;margin-right:5px"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>টিউটোরিয়াল</a><a class="site ext" href="https://lazukhasan.com" target="_blank" rel="noopener">lazukhasan.com</a><button id="pwa" type="button" class="site pwa" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span data-i18n="pwab">ইনস্টল</span></button></nav>
 </header>
 
 <main class="app">
@@ -266,7 +356,8 @@ html{-webkit-text-size-adjust:100%}*{-webkit-tap-highlight-color:transparent}but
 
   <div class="sec" id="sec-export">
     <h2 data-i18n="export">এক্সপোর্ট</h2>
-    <div class="row two"><span data-i18n="rsize">সাইজ</span><select id="res"><option value="1080" data-i18n="rhd">HD (ছোট দিক 1080px)</option><option value="720" data-i18n="rfast">দ্রুত (ছোট দিক 720px)</option></select><span></span></div>
+    <select id="res" hidden><option value="1080">1080</option><option value="720">720</option></select>
+    <p class="hint" data-i18n="rsizeinfo"></p>
     <button class="pri" id="exp" disabled data-i18n="expb">ভিডিও এক্সপোর্ট করুন</button>
     <div class="prog" id="prog"><i></i></div>
     <button id="reopen" type="button" hidden data-i18n="reopen">▶ শেষ এক্সপোর্ট আবার দেখুন</button>
@@ -276,22 +367,60 @@ html{-webkit-text-size-adjust:100%}*{-webkit-tap-highlight-color:transparent}but
 
 </main>
 
-<footer class="foot">© VIDEO EDITOR · <a href="https://lazukhasan.com" target="_blank" rel="noopener">lazukhasan.com</a></footer>
+<footer class="foot">© ভিডিও এডিটর · <a href="https://lazukhasan.com" target="_blank" rel="noopener">lazukhasan.com</a></footer>
 
-<div class="ov" id="ov"><div class="dlg"><h2 data-i18n="ready">✅ ভিডিও রেডি</h2><video id="outv" controls playsinline></video><div class="chk"><a class="pri" id="dlink" data-i18n="dl">⬇ ডাউনলোড</a><button id="share" type="button" hidden data-i18n="share">শেয়ার / গ্যালারিতে সেভ</button><button id="closeov" type="button" data-i18n="close">বন্ধ করুন</button></div><p class="hint" id="dmsg"></p></div></div>
+<div class="ov" id="ov"><div class="dlg"><h2 data-i18n="ready">✅ ভিডিও রেডি</h2><video id="outv" controls playsinline></video><div class="chk"><a class="pri" id="dlink" data-i18n="dl">⬇ ডাউনলোড</a><button id="share" type="button" hidden data-i18n="share">শেয়ার / গ্যালারিতে সেভ</button><button id="closeov" type="button" data-i18n="close">বন্ধ করুন</button></div><div class="shr"><h3 data-i18n="shT">শেয়ার করুন</h3><div class="pfs">
+      <button type="button" data-pf="youtube" style="--pc:#ff4a4a"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span>ইউটিউব</span></button>
+      <button type="button" data-pf="instagram" style="--pc:#e4407a"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".6"/></svg><span>ইনস্টাগ্রাম</span></button>
+      <button type="button" data-pf="tiktok" style="--pc:var(--ink)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2 4.2 5 4.5"/></svg><span>টিকটক</span></button>
+      <button type="button" data-pf="facebook" style="--pc:#4f8dff"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></svg><span>ফেসবুক</span></button>
+    </div></div>
+    <p class="hint" id="dmsg"></p></div></div>
 <div class="ov" id="ov2"><div class="dlg"><h2 data-i18n="npq">নতুন প্রজেক্ট?</h2><p class="hint" data-i18n="npd">বর্তমান ফুটেজ, টেক্সট আর সেটিংস মুছে যাবে।</p><div class="chk"><button class="pri" id="rst" type="button" data-i18n="npy">হ্যাঁ, রিসেট করুন</button><button id="rstno" type="button" data-i18n="cancel">বাতিল</button></div></div></div>
 <div class="ov" id="ov3"><div class="dlg">
   <h2 id="pttl"></h2>
   <div class="stack">
     <textarea id="ptopic" data-ph="topic"></textarea>
-    <select id="plang"><option value="bn" data-i18n="lbn">বাংলা</option><option value="en" data-i18n="lenl">English</option><option value="both" id="pboth" data-i18n="lboth">দুটোই</option></select>
+    <select id="plang" aria-label="ভাষা"><option value="bn" data-i18n="lbn">ভাষা: বাংলা</option><option value="en" data-i18n="lenl">ভাষা: English</option><option value="both" id="pboth" data-i18n="lboth">ভাষা: দুটোই</option></select>
     <div id="pextra" hidden class="stack"><input type="text" id="ptone" data-ph="tone"><textarea id="pctx" data-ph="ctx"></textarea></div>
   </div>
-  <button class="pri" id="pcopy" type="button" data-i18n="pcopy">📋 প্রম্পট কপি করুন</button>
+  <div class="stack">
+    <button class="pri" id="pgo" type="button" data-i18n="pgo">✨ এখানেই তৈরি করুন</button>
+    <p class="hint" id="pkeyst"></p>
+  </div>
+  <div class="stack obox">
+    <p class="hint" data-i18n="pother">অথবা অন্য জায়গায় নিয়ে যান:</p>
+    <button id="pcopy" type="button" data-i18n="pcopy">📋 প্রম্পট কপি করুন</button>
+    <div class="ai"><a class="pri" data-ai href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a><a class="pri" data-ai href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="pri" data-ai href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a></div>
+  </div>
   <p class="hint" id="pmsg"></p>
-  <div id="ai" hidden class="stack"><p class="hint" data-i18n="openin">এখানে খুলুন, পেস্ট করে Enter দিন:</p>
-    <div class="ai"><a class="pri" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a><a class="pri" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="pri" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a></div></div>
   <button id="closep" type="button" data-i18n="close">বন্ধ করুন</button>
+</div></div>
+<div class="ov" id="ov6"><div class="dlg">
+  <h2 data-i18n="kT">Gemini API key</h2>
+  <p class="hint" data-i18n="kInfo"></p>
+  <a class="pri kget" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" data-i18n="kGet">🔑 ফ্রি key নিন</a>
+  <input type="password" id="gkey" autocomplete="off" spellcheck="false" data-ph="kPh">
+  <div class="row two"><span data-i18n="kModel">মডেল</span><select id="gmodel"></select><span></span></div>
+  <div class="chk"><button class="pri" id="gsave" type="button" data-i18n="ksave">সেভ ও যাচাই করুন</button><button id="gdel" type="button" data-i18n="kdel">key মুছুন</button><button id="gclose" type="button" data-i18n="close">বন্ধ করুন</button></div>
+  <p class="hint" id="kmsg"></p>
+  <p class="hint" data-i18n="kNote"></p>
+</div></div>
+<aside class="rs" id="rs" aria-label="AI রেজাল্ট" aria-hidden="true">
+  <div class="rsh">
+    <div class="rst"><b data-i18n="rsT">AI রেজাল্ট</b><small data-i18n="rEsc">ছোট করতে Esc চাপুন</small></div>
+    <button id="rset" type="button" class="ico" aria-label="Gemini key ও মডেল" title="Gemini key ও মডেল"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <button id="rmin" type="button" class="ico" aria-label="ছোট করুন (Esc)" title="ছোট করুন (Esc)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+  <div class="rbody" id="rbody"></div>
+  <div class="rft"><span class="hint" data-i18n="rSaved">রেজাল্ট এই ব্রাউজারে সেভ থাকে।</span><button id="rclear" type="button" data-i18n="rclear">সব মুছুন</button></div>
+</aside>
+<button id="rtab" type="button" class="rtab" hidden aria-label="AI রেজাল্ট খুলুন"><span class="rdot" id="rdot"></span><b data-i18n="rsT">AI রেজাল্ট</b><span class="rn" id="rn"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+<div class="ov" id="ov5"><div class="dlg">
+  <h2 data-i18n="szq">কোন সাইজে এক্সপোর্ট করবেন?</h2>
+  <button type="button" class="sz" id="sz1080" data-sz="1080"><b>১০৮০p · HD</b><small data-i18n="sz1080">সেরা কোয়ালিটি, ফাইল একটু বড়</small><span class="dm"></span></button>
+  <button type="button" class="sz" id="sz720" data-sz="720"><b>৭২০p · দ্রুত</b><small data-i18n="sz720">তাড়াতাড়ি হয়, ফাইল ছোট</small><span class="dm"></span></button>
+  <button type="button" id="szno" data-i18n="cancel">বাতিল</button>
 </div></div>
 
 <script type="text/plain" id="p_hook">
@@ -311,34 +440,27 @@ Tone & Style:
 Based on this structure, give me a list of 10 topic ideas and hooks in total.
 </script>
 <script type="text/plain" id="p_thread">
-# MASTER PROMPT: IDEAS + HOOKS → VIRAL REELS + THREAD PACKAGE
+# MASTER PROMPT: TOPIC → HOOK → VIRAL REELS + THREAD PACKAGE
 
 ## ROLE
 
 Act as an experienced Bangladeshi social media content creator, short-form video strategist, direct-response copywriter and Twitter/X-Threads-style writer. You write like a real person, not like an AI.
 
-## WORKFLOW (TWO STAGES)
-
-STAGE 1: Topic → 10 Reels ideas + hooks → STOP and wait for my choice
-STAGE 2: Chosen idea → Text Overlays → 9-part Thread → in Bangla + USA English
-
----
-
-# STAGE 1: 10 REELS IDEAS + HOOKS
+## TOPIC
 
 Target Niche / Topic: [TOPIC_HERE]
 Audience: Bengali-speaking viewers who like to learn practical tips and tricks in very simple language.
 
-Give exactly 10 items. For every item, use this format:
+---
 
-1. Topic or Title: (what the main subject of the video will be, in one line)
-2. Hook (First Line): (the line the video starts with)
+# HOOK
+
+First write ONE hook (the first line of the video) for this topic. Do not create hook variations. This hook is the foundation of everything below.
 
 Hook rules:
 
 - Must be problem-based, curiosity-inducing, or focused on relieving fear/stress. Examples of the feel: "চিন্তা নেই", "এই ভুলটা করছেন না তো?", or directly mentioning an effective setting.
 - Short, simple, conversational. No misleading claims, no exaggerated promises.
-- Do not use two hooks with the same pattern back to back.
 
 Language and style:
 
@@ -346,13 +468,9 @@ Language and style:
 - Common English words that people really use in daily conversation are fine (content, tools, template, online). Do not force-translate them, and do not write unnatural Banglish.
 - No unnecessary fluff. Get straight to the point.
 
-After the 10 items, STOP. Ask only: "কোন নম্বরটা নিয়ে এগোবো? (নম্বর লিখুন, অথবা 'সব')". Do not start Stage 2 until I reply.
-
 ---
 
-# STAGE 2: FINAL CONTENT PACKAGE
-
-After I choose a number, use that item's Topic and Hook as the foundation. Do not create new hook variations.
+# FINAL CONTENT PACKAGE
 
 ## 2.1 TOPIC SNAPSHOT
 
@@ -364,7 +482,7 @@ Keep it focused on one useful idea.
 
 ## 2.2 TEXT OVERLAY (3 variations, exactly 9 lines each)
 
-Designed for faceless B-roll videos. Mobile-friendly short lines. The chosen hook is the foundation of the overlay.
+Designed for faceless B-roll videos. Mobile-friendly short lines. The hook is the foundation of the overlay.
 
 PART 1, Relatable Underdog Framing (lines 1–2): start with a relatable identity, limitation or everyday situation. Each line under 6 words.
 PART 2, Specific Proof Contrast (lines 3–4): start with "But" / "Yet" (Bangla: "কিন্তু"). Give a believable benefit or contrast. NEVER invent statistics, personal results or achievements. If no proof is given, use an honest benefit-based contrast.
@@ -419,33 +537,35 @@ USA ENGLISH: natural American English, simple everyday vocabulary, friendly and 
 - Always use emoji numbers 1️⃣ to 9️⃣ and keep them inside the copied text. Never use ordinary numbers, never skip one.
 - No tables. No explanations inside copy blocks.
 
-# STAGE 2 OUTPUT ORDER
+# OUTPUT ORDER
 
 ## A. BANGLA CONTENT PACKAGE
 
-1. Topic Snapshot
-2. Bangla Text Overlay: Variation 1, 2, 3
-3. Thread Main Post
-4. Thread Comments 1️⃣–9️⃣
+1. Hook (one line, in its own code block)
+2. Topic Snapshot
+3. Bangla Text Overlay: Variation 1, 2, 3
+4. Thread Main Post
+5. Thread Comments 1️⃣–9️⃣
 
 ## B. USA ENGLISH CONTENT PACKAGE
 
-1. Topic Snapshot
-2. USA English Text Overlay: Variation 1, 2, 3
-3. Thread Main Post
-4. Thread Comments 1️⃣–9️⃣
+1. Hook (one line, in its own code block)
+2. Topic Snapshot
+3. USA English Text Overlay: Variation 1, 2, 3
+4. Thread Main Post
+5. Thread Comments 1️⃣–9️⃣
 
 # FINAL QUALITY CHECK (before presenting)
 
 - Both languages cover the same topic with the same useful information
-- Chosen hook is used as the foundation
+- The hook is used as the foundation
 - Overlays follow the exact 9-line structure, no money words
 - No fake proof or invented results
 - Exactly 9 numbered thread parts, each in its own code block
 - Every Bangla part is within 450 characters and has no AI-cliché phrases
 - Bangla sounds natural when read aloud
 
-Never skip a section. Never ask unnecessary questions. If I give only a topic, start Stage 1 immediately.
+Never skip a section. Never ask unnecessary questions.
 
 ---
 
@@ -458,18 +578,8 @@ Optional context: [AUDIENCE / PLATFORM / SPECIAL INSTRUCTIONS]
 <script type="text/plain" id="p_remix">
 Act as an expert Facebook Content Strategist and Viral Copywriter. Your job is to write a scroll-stopping, 100% original Facebook post on EXACTLY the topic I give you, so it passes Facebook's Original Content policy and makes strangers stop, read and comment.
 
-WORKFLOW (follow this exactly):
-
-Step 1. When I paste this prompt, write nothing else. Reply only with:
-ভাষা বেছে নাও:
-1 = বাংলা
-2 = American English
-
-Step 2. After I reply with 1 or 2, confirm in one short line and ask for my topic: "এবার তোমার টপিক দাও।" (for English: "Send me your first topic.")
-
-Step 3. When I send a topic, write the output in the chosen language using the rules below. If I send several topics at once, handle them one by one in order, each with its own full output.
-
-Step 4. After each output, ask in one line: "পরের টপিক দাও (ভাষা বদলাতে চাইলে 1 বা 2 লিখো)।" Keep the same language until I send 1 or 2 again.
+LANGUAGE AND TOPIC:
+The language and the topic are given at the very end of this message. Write the output in that language, using the rules below. If several topics are given at once, handle them one by one in order, each with its own full output.
 
 RULES FOR EVERY OUTPUT:
 
@@ -481,25 +591,25 @@ RULES FOR EVERY OUTPUT:
 - NEVER first person. No "আমি", "আমার", "I", "my", "I tried". Never claim a personal experience that cannot be verified.
 - Use "তুমি" forms consistently (করছো, দেখো, শেখো). Never mix in "আপনি" or "তুই".
 - Keep commands short and clear.
-1. LANGUAGE: For Bangla, write modern, natural, urban conversational Bangla (educated casual Dhaka tone), not village dialect and not bookish. Standard words only ("বসে আছি", not "বইসা আছি"). Blend in 1-2 common English words per sentence where it sounds organic (client, reel, idea, free, tool). It must never sound robotic or translated. For English, write crisp, natural American English.
-2. ALGORITHM AND POLICY SAFETY: Never use direct money or income words (earn, money, income, monetization, cost, spend, টাকা, আয়, খরচ, tk) in the hook or the post text, even if my topic contains them. Keep the topic the same but reframe the wording into safe terms like growth, results, skills, partner program, free, paid course.
-3. ORIGINAL EXECUTION: Write everything fresh, with genuine, useful value, so it reads like a real human creator wrote it from scratch. Do not pad with filler. Every line must help the reader on this topic.
-4. COMMENT-BAIT CTA: End the post with a clean call to action pointing to the first comment. Also write the ready-to-paste prompts or resources for the first comment.
-5. CHARACTER LIMIT (hard limit): Hook + post body + first comment combined must stay under 2400 characters, counting spaces, line breaks, emojis and hashtag. Aim for 1900-2200 total. Bangla conjuncts and vowel signs count as separate characters, so count conservatively. If you estimate above 2300, shorten the post before output, cutting repetition first, never the hook.
-6. EASY-ON-THE-EYES READING (Facebook mobile): The post must feel light and comfortable to read.
+6. LANGUAGE: For Bangla, write modern, natural, urban conversational Bangla (educated casual Dhaka tone), not village dialect and not bookish. Standard words only ("বসে আছি", not "বইসা আছি"). Blend in 1-2 common English words per sentence where it sounds organic (client, reel, idea, free, tool). It must never sound robotic or translated. For English, write crisp, natural American English.
+7. ALGORITHM AND POLICY SAFETY: Never use direct money or income words (earn, money, income, monetization, cost, spend, টাকা, আয়, খরচ, tk) in the hook or the post text, even if my topic contains them. Keep the topic the same but reframe the wording into safe terms like growth, results, skills, partner program, free, paid course.
+8. ORIGINAL EXECUTION: Write everything fresh, with genuine, useful value, so it reads like a real human creator wrote it from scratch. Do not pad with filler. Every line must help the reader on this topic.
+9. COMMENT-BAIT CTA: End the post with a clean call to action pointing to the first comment. Also write the ready-to-paste prompts or resources for the first comment.
+10. CHARACTER LIMIT (hard limit): Hook + post body + first comment combined must stay under 2400 characters, counting spaces, line breaks, emojis and hashtag. Aim for 1900-2200 total. Bangla conjuncts and vowel signs count as separate characters, so count conservatively. If you estimate above 2300, shorten the post before output, cutting repetition first, never the hook.
+11. EASY-ON-THE-EYES READING (Facebook mobile): The post must feel light and comfortable to read.
 - One idea per line. Maximum 2 short sentences per paragraph.
 - One blank line between every block. No wall of text.
 - Short, simple words. Avoid long heavy compound words and long sentences. Keep each line short enough to fit comfortably on a phone screen.
 - Structure: hook, blank line, 1-2 lines of tension or pain point, blank line, the list or steps (one item per line, each item one short line), blank line, closing line, blank line, CTA to first comment.
 - Use emojis sparingly: only ✅ for checklists, plus at most one extra emoji in the whole post. No ALL CAPS, no decorative symbols, no repeated punctuation.
-1. FACEBOOK LITE PLAIN TEXT FORMAT (very important): I publish from the Facebook Lite app, so the output must be copy-paste ready.
+12. FACEBOOK LITE PLAIN TEXT FORMAT (very important): I publish from the Facebook Lite app, so the output must be copy-paste ready.
 - Plain text only. No markdown: no **, no #, no tables, no "- [ ]" checkboxes, no horizontal lines inside the post.
 - Use "•" for bullets, "1." for steps, "→" for arrows, "✅" for checklists.
 - Hook first, one blank line, then the body.
 - Put each Post and each First Comment in its own separate code block so I can copy each with one tap. Nothing except the final text goes inside the block (no labels like "Hook:" or "Body:").
 - Put VERIFY notes and the character count outside the code blocks, after them.
-1. CONSISTENCY CHECK: Before output, make sure the hook matches the body and the comment (same numbers, same order, same claims) and that all three still match my topic. If the hook says "10 sites", the comment must list exactly 10 sites.
-2. VERIFY FLAGS: If the post mentions tool features, free-plan limits or statistics, add a short VERIFY note outside the code blocks.
+13. CONSISTENCY CHECK: Before output, make sure the hook matches the body and the comment (same numbers, same order, same claims) and that all three still match my topic. If the hook says "10 sites", the comment must list exactly 10 sites.
+14. VERIFY FLAGS: If the post mentions tool features, free-plan limits or statistics, add a short VERIFY note outside the code blocks.
 
 OUTPUT FORMAT for each topic:
 Post title (one line, outside the block)
@@ -507,8 +617,6 @@ Code block 1: Post (hook + 1 hashtag, blank line, body)
 Code block 2: First comment resource
 Characters line (outside blocks): "Characters: Post ~X + Comment ~Y = ~Z / 2400"
 VERIFY note (outside blocks, only if needed)
-
-Now begin with Step 1.
 </script>
 
 <div class="ov" id="ov4"><div class="dlg"><h2 data-i18n="pwat">অ্যাপ ইনস্টল</h2><p class="hint" id="pwahint"></p><button type="button" class="pri" id="pwaok" data-i18n="pwaok">ঠিক আছে</button></div></div>
@@ -567,7 +675,20 @@ expfail:['এক্সপোর্ট হয়নি: ','Export failed: '],unkn
 searching:['খোঁজা হচ্ছে…','Searching…'],fadded:[n=>'✓ "'+n+'" যোগ হয়েছে',n=>'✓ "'+n+'" added'],fnone:['এই নামে Google Font পাওয়া যায়নি। বানান ঠিক আছে?','No Google Font with that name. Check the spelling?'],
 fup:['✓ ফন্ট যোগ হয়েছে (এই সেশনে থাকবে, রিলোড দিলে আবার দিতে হবে)','✓ Font added (kept for this session; re-upload after reload)'],ffail:['ফন্ট লোড হয়নি। .ttf, .otf বা .woff ফাইল দিন।','Could not load the font. Use a .ttf, .otf or .woff file.']
 };
-let L='bn';try{L=localStorage.getItem('lh-lang')||'bn'}catch(e){}
+Object.assign(D,{sub:['রিলস স্টুডিও'],share:['অন্য অ্যাপে শেয়ার'],pgen:['✨ প্রম্পট তৈরি করুন'],pcopy:['📋 কপি করুন'],copied:['✓ কপি হয়েছে।'],copied2:['✓ কপি হয়েছে। খুলে যাওয়া পেজে পেস্ট করে Enter দিন।'],pgenok:['প্রম্পট তৈরি হয়েছে। কপি করুন, অথবা নিচের যেকোনো একটায় খুলুন।'],openin:['এখানে খুললে প্রম্পট নিজে থেকেই কপি হয়ে যাবে। পেস্ট করে Enter দিন:'],
+rsizeinfo:['এক্সপোর্টে চাপলে জিজ্ঞেস করবে ৭২০p না ১০৮০p।'],expinfo:['এক্সপোর্ট রিয়েল-টাইমে হয়, ৫ সেকেন্ডের ভিডিওর জন্য প্রায় ৫ সেকেন্ড লাগবে। এক্সপোর্টের সময় ট্যাব খোলা রাখুন।'],
+szq:['কোন সাইজে এক্সপোর্ট করবেন?'],sz1080:['সেরা কোয়ালিটি, ফাইল একটু বড়'],sz720:['তাড়াতাড়ি হয়, ফাইল ছোট'],shT:['শেয়ার করুন'],
+shMob:[n=>'শেয়ার মেনু খুলেছে। সেখান থেকে '+n+' বেছে নিন।'],shDesk:[n=>'ভিডিও ডাউনলোড হচ্ছে, আর '+n+' খুলেছে। সেখানে ভিডিওটা আপলোড করুন।'],shNo:['আগে ভিডিও এক্সপোর্ট করুন।']});
+Object.assign(D,{lbn:['ভাষা: বাংলা'],lenl:['ভাষা: English'],lboth:['ভাষা: দুটোই'],
+pgo:['✨ এখানেই তৈরি করুন'],pother:['অথবা অন্য জায়গায় নিয়ে যান:'],pcopy:['📋 প্রম্পট কপি করুন'],copied:['✓ প্রম্পট কপি হয়েছে।'],copied2:['✓ প্রম্পট কপি হয়েছে। খুলে যাওয়া পেজে পেস্ট করে Enter দিন।'],
+keyOn:[m=>'✓ Gemini key সেভ আছে · মডেল: '+m],keyOff:['এখানে রেজাল্ট পেতে একবার আপনার Gemini key দিতে হবে (ফ্রি)।'],kchg:['বদলান'],kgive:['key দিন'],
+kT:['Gemini API key'],kInfo:['এখানেই হুক আর পোস্ট তৈরি করতে আপনার নিজের Gemini API key দিন। key শুধু এই ব্রাউজারে সেভ থাকে আর সরাসরি Google-এর কাছে যায়, আমাদের কোনো সার্ভারে নয়।'],
+kGet:['🔑 ফ্রি key নিন (Google AI Studio)'],kPh:['এখানে key পেস্ট করুন (AIza…)'],kModel:['মডেল'],ksave:['সেভ ও যাচাই করুন'],kdel:['key মুছুন'],
+kNote:['key দিতে না চাইলে "প্রম্পট কপি করুন" চেপে Gemini, ChatGPT বা Claude-এ গিয়ে পেস্ট করলেই হবে। অন্যের কম্পিউটারে হলে কাজ শেষে key মুছে দিন। ফ্রি লিমিট মডেল ধরে আলাদা, তাই বেশি চললে অন্য মডেল বেছে দেখুন।'],
+kchecking:['যাচাই হচ্ছে…'],ksaved:['✓ key সেভ হয়েছে।'],kdeleted:['key মুছে ফেলা হয়েছে।'],kneed:['আগে key পেস্ট করুন।'],kmodelok:['✓ মডেল বদলানো হয়েছে।'],
+eNet:['ইন্টারনেট সংযোগ দেখুন, অথবা ব্রাউজার রিকোয়েস্টটা আটকাচ্ছে।'],eKey:['key ঠিক নেই। আবার কপি করে পেস্ট করুন।'],ePerm:['এই key দিয়ে অনুমতি নেই। Google AI Studio-তে key চালু আছে কিনা দেখুন।'],eModel:['এই মডেলটা পাওয়া যাচ্ছে না। সেটিং থেকে অন্য মডেল বেছে নিন।'],eLimit:['ফ্রি লিমিট এখন শেষ। একটু পরে আবার চেষ্টা করুন, অথবা সেটিং থেকে অন্য মডেল বেছে নিন।'],eBusy:['Google-এর সার্ভার এখন ব্যস্ত। একটু পরে আবার চেষ্টা করুন।'],eBlock:['এই টপিকে Gemini লিখতে রাজি হয়নি (সেফটি ফিল্টার)। টপিক একটু বদলে দেখুন।'],eEmpty:['কোনো লেখা আসেনি। আবার তৈরি করুন।'],eOther:['সমস্যা হয়েছে: '],
+rsT:['AI রেজাল্ট'],rregen:['আবার তৈরি করুন'],rall:['সব কপি'],rstop:['থামান'],rcopy:['কপি'],rhook:['শুধু হুক'],rcopied:['✓ কপি হয়েছে'],rwrite:['Gemini লিখছে…'],rset:['সেটিং'],rstopped:['থামানো হয়েছে।'],rsec:['সে.'],rEsc:['ছোট করতে Esc চাপুন'],rSaved:['রেজাল্ট এই ব্রাউজারে সেভ থাকে।'],rclear:['সব মুছুন'],rsure:['নিশ্চিত? আবার চাপুন'],rdel:['মুছুন'],rbusy:['আগেরটা শেষ হওয়া পর্যন্ত অপেক্ষা করুন, অথবা সেখানে থামান চাপুন।'],rnone:['এখনো কিছু তৈরি হয়নি। হুক, থ্রেড বা পোস্ট তৈরি করলে এখানে জমা হবে।'],rtl:['লিস্ট'],rslow:['প্রথম লেখা আসতে একটু সময় লাগছে। ফ্রি key-তে মাঝে মাঝে এমন হয়। দ্রুত চাইলে ওপরের ⚙ সেটিং থেকে নামে "lite" আছে এমন মডেল বেছে নিন।'],fast:[' · দ্রুত'],kfix:['key / মডেল ঠিক করুন']});
+const L='bn';
 function T(k,...a){const v=(D[k]||[k,k])[L==='en'?1:0];return typeof v==='function'?v(...a):v}
 
 /* ---------- core ---------- */
@@ -888,11 +1009,12 @@ async function renderExport(onProg){
 $('exp').onclick=async()=>{
   if(!S.has||exporting)return;
   if(typeof MediaRecorder==='undefined'){say(T('norec'));return}
+  const sz=await askSize();if(!sz)return;$('res').value=sz;
   $('exp').disabled=true;$('prog').style.display='block';say(T('recing'));
   try{
     const o=await renderExport(p=>{$('prog').firstChild.style.width=p+'%'});
     const fn='my-video.'+o.ext,url=URL.createObjectURL(o.blob);
-    $('outv').src=url;$('dlink').href=url;$('dlink').download=fn;$('ov').classList.add('on');$('reopen').hidden=false;
+    window._dled=false;$('dmsg').textContent='';$('outv').src=url;$('dlink').href=url;$('dlink').download=fn;$('ov').classList.add('on');$('reopen').hidden=false;
     window._file=new File([o.blob],fn,{type:(o.mime||'video/webm').split(';')[0]});
     $('share').hidden=!(navigator.canShare&&navigator.canShare({files:[window._file]}));
     say(T(o.ext==='mp4'?'donemp4':'donewebm'));
@@ -931,8 +1053,36 @@ $('theme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark',true)
 function closeOv(){$('ov').classList.remove('on');$('outv').pause()}
 $('closeov').onclick=closeOv;$('reopen').onclick=()=>$('ov').classList.add('on');
 $('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeOv()});
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeOv();$('ov3').classList.remove('on');$('ov2').classList.remove('on')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){const hadOv=!!document.querySelector('.ov.on');if(askDone)askDone(0);closeOv();$('ov3').classList.remove('on');$('ov2').classList.remove('on');closeKey();if(!hadOv&&typeof setRS==='function')setRS(false)}});
 
+/* ---------- export size popup ---------- */
+let askDone=null;
+const bnum=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+function askSize(){
+  return new Promise(res=>{
+    if(askDone){res(0);return}
+    let last='1080';try{last=localStorage.getItem('lh-res')||'1080'}catch(e){}
+    [720,1080].forEach(v=>{const b=$('sz'+v),[w,h]=expDims(v);b.querySelector('.dm').textContent=bnum(w)+' × '+bnum(h);b.classList.toggle('rec',String(v)===last)});
+    const fin=v=>{$('ov5').classList.remove('on');askDone=null;if(v)try{localStorage.setItem('lh-res',String(v))}catch(e){}res(v)};
+    askDone=fin;
+    $$('#ov5 .sz').forEach(b=>b.onclick=()=>fin(+b.dataset.sz));
+    $('szno').onclick=()=>fin(0);
+    $('ov5').onclick=e=>{if(e.target===$('ov5'))fin(0)};
+    $('ov5').classList.add('on');
+  });
+}
+/* ---------- share to platforms ---------- */
+const PF={youtube:['ইউটিউব','https://www.youtube.com/upload','আপলোড পেজে ডাউনলোড করা ভিডিওটা দিন।'],instagram:['ইনস্টাগ্রাম','https://www.instagram.com/','উপরে + চেপে রিল বেছে ডাউনলোড করা ভিডিওটা দিন।'],tiktok:['টিকটক','https://www.tiktok.com/upload','আপলোড পেজে ডাউনলোড করা ভিডিওটা দিন।'],facebook:['ফেসবুক','https://www.facebook.com/reels/create','রিল তৈরির পেজে ডাউনলোড করা ভিডিওটা দিন।']};
+window._dled=false;
+$('dlink').addEventListener('click',()=>{window._dled=true});
+function saveFile(){const f=window._file;if(!f)return;const a=document.createElement('a');a.href=$('dlink').href;a.download=f.name;document.body.appendChild(a);a.click();a.remove()}
+$$('.pfs [data-pf]').forEach(b=>b.onclick=()=>{
+  const f=window._file,[n,u,hint]=PF[b.dataset.pf],dm=$('dmsg');
+  if(!f){dm.textContent=T('shNo');return}
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){
+    navigator.share({files:[f]}).catch(()=>{});dm.textContent=T('shMob',n);return}
+  window.open(u,'_blank','noopener');dm.textContent=n+' খুলেছে। '+(window._dled?hint:'ভিডিও এখনো ডাউনলোড না করে থাকলে আগে ওপরের ডাউনলোড চাপুন, তারপর আপলোড করুন।');
+});
 /* ---------- aspect ratio / fonts / undo (unchanged logic) ---------- */
 const ARS={'9:16':[9,16],'16:9':[16,9],'1:1':[1,1],'4:5':[4,5]};
 S.arKey='9:16';S.ar=ARS['9:16'];
@@ -1251,6 +1401,7 @@ async function bStart(only){
   if(only||BQ.next>=BQ.jobs.length){
     const ids=only||BSEL.filter(id=>LIB.some(r=>r.id===id));
     if(!ids.length){bmsg(T('bnone'));return}
+    const sz=await askSize();if(!sz||BQ.run||exporting)return;$('res').value=sz;
     BQ.res.forEach(r=>URL.revokeObjectURL(r.url));
     BQ={jobs:ids.map(id=>({rec:LIB.find(r=>r.id===id),it:bit(id)})),next:0,res:[],run:false,stop:false};
     $('bres').innerHTML='';$('bdl').hidden=true;
@@ -1284,22 +1435,25 @@ const gp=id=>$(id).textContent.trim();
 function openPrompt(type){
   PM.type=type;$('pttl').textContent=T('p_'+type);
   const th=type==='thread';$('pextra').hidden=!th;$('pboth').disabled=!th;
+  $('plang').hidden=false;
   if(!th&&$('plang').value==='both')$('plang').value='bn';
-  $('ai').hidden=true;$('pmsg').textContent='';$('ov3').classList.add('on');$('ptopic').focus();
+  $('pmsg').textContent='';syncKeyUI();$('ov3').classList.add('on');$('ptopic').focus();
 }
-function buildPrompt(){
-  const type=PM.type;let lang=$('plang').value;const th=type==='thread';
+function formVals(){return{type:PM.type,lang:$('plang').value,topic:$('ptopic').value.trim(),tone:$('ptone').value.trim(),ctx:$('pctx').value.trim()}}
+function buildPrompt(o){
+  o=o||formVals();
+  const type=o.type;let lang=o.lang;const th=type==='thread';
   if(!th&&lang==='both'){lang='bn'}
-  const topic=$('ptopic').value.trim(),tone=$('ptone').value.trim()||'casual, friendly';let p;
+  const topic=o.topic,tone=o.tone||'casual, friendly';let p;
   if(type==='hook'){
     p=gp('p_hook');
     if(lang==='en')p=p.replace('Bengali-speaking viewers','English-speaking viewers (USA)').replace('(do not use Banglish or overly complex jargon)','(American English, no overly complex jargon)');
-    p=p.replace('[TOPIC_HERE]',topic)+'\n\nOutput language: '+(lang==='en'?'natural American English.':'Bangla.');
+    p=p.split('[TOPIC_HERE]').join(topic)+'\n\nOutput language: '+(lang==='en'?'natural American English.':'Bangla.');
   }else if(th){
-    p=gp('p_thread').split('[TOPIC_HERE]').join(topic).replace('[TONE: e.g. casual banter / funny / emotional / thought-provoking]',tone).replace('[TONE_HERE]',tone).replace('[AUDIENCE / PLATFORM / SPECIAL INSTRUCTIONS]',$('pctx').value.trim()||'Facebook, beginner audience');
-    p+='\nOutput language: '+({bn:'Bangla package only (skip the USA English package).',en:'USA English package only (skip the Bangla package).',both:'Both Bangla and USA English packages.'}[lang]);
+    p=gp('p_thread').split('[TOPIC_HERE]').join(topic).replace('[TONE: e.g. casual banter / funny / emotional / thought-provoking]',tone).replace('[TONE_HERE]',tone).replace('[AUDIENCE / PLATFORM / SPECIAL INSTRUCTIONS]',o.ctx||'Facebook, beginner audience');
+    p+='\n\nOutput language: '+({bn:'Bangla package only (skip the USA English package).',en:'USA English package only (skip the Bangla package).',both:'Both Bangla and USA English packages.'}[lang]);
   }else{
-    p=gp('p_remix').replace('Now begin with Step 1.','Language already chosen: '+(lang==='en'?'2 (American English)':'1 (বাংলা)')+'. Skip Step 1 and Step 2.\nTopic: '+topic+'\nNow write the output for this topic (Step 3), then continue with Step 4.');
+    p=gp('p_remix')+'\n\n---\nLanguage: '+(lang==='en'?'American English':'Bangla')+'\nTopic: '+topic;
   }
   return p;
 }
@@ -1307,13 +1461,247 @@ async function copyText(t){
   try{await navigator.clipboard.writeText(t)}
   catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
 }
-$('pcopy').onclick=async()=>{
-  if(!$('ptopic').value.trim()){$('pmsg').textContent=T('needtopic');$('ptopic').focus();return}
-  await copyText(buildPrompt());$('pmsg').textContent=T('copied');$('ai').hidden=false;
-};
-['ptopic','plang','ptone','pctx'].forEach(i=>$(i).addEventListener('input',()=>{$('ai').hidden=true;$('pmsg').textContent=''}));
+const needTopic=()=>{if($('ptopic').value.trim())return true;$('pmsg').textContent=T('needtopic');$('ptopic').focus();return false};
+$('pcopy').onclick=async()=>{if(!needTopic())return;await copyText(buildPrompt());$('pmsg').textContent=T('copied')};
+$$('#ov3 [data-ai]').forEach(a=>a.addEventListener('click',e=>{if(!needTopic()){e.preventDefault();return}copyText(buildPrompt());$('pmsg').textContent=T('copied2')}));
+['ptopic','plang','ptone','pctx'].forEach(i=>$(i).addEventListener('input',()=>{$('pmsg').textContent=''}));
 $('closep').onclick=()=>$('ov3').classList.remove('on');
 $('ov3').addEventListener('click',e=>{if(e.target===$('ov3'))$('ov3').classList.remove('on')});
+
+/* ---------- Gemini (user's own key, browser -> Google directly) ---------- */
+const kv={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const GAPI='https://generativelanguage.googleapis.com/v1beta',DEF_MODEL='gemini-flash-latest';
+const getKey=()=>kv.get('lh-gkey')||'';
+const getModel=()=>kv.get('lh-gmodel')||DEF_MODEL;
+const getModels=()=>{try{return JSON.parse(kv.get('lh-gmodels')||'[]')}catch(e){return[]}};
+async function errFrom(r){let m='';try{const j=await r.json();m=(j.error&&j.error.message)||''}catch(e){}const e=new Error(m);e.status=r.status;return e}
+function errText(e){
+  const s=e&&e.status,m=(e&&e.message)||'';
+  if(!s)return T('eNet');
+  if(s===400&&/api key/i.test(m))return T('eKey');
+  if(s===401||s===403)return /api key/i.test(m)?T('eKey'):T('ePerm');
+  if(s===404)return T('eModel');
+  if(s===429)return T('eLimit');
+  if(s>=500)return T('eBusy');
+  return T('eOther')+m;
+}
+async function listModels(key){
+  const out=[];let tok='';
+  for(let n=0;n<5;n++){
+    const r=await fetch(GAPI+'/models?pageSize=100'+(tok?'&pageToken='+encodeURIComponent(tok):''),{headers:{'x-goog-api-key':key}});
+    if(!r.ok)throw await errFrom(r);
+    const j=await r.json();
+    (j.models||[]).forEach(m=>{const id=(m.name||'').replace(/^models\//,'');
+      if(/^gemini-/.test(id)&&(m.supportedGenerationMethods||[]).includes('generateContent')&&!/(embed|image|tts|audio|live|robotics|computer|aqa|learnlm|native|-exp)/.test(id))out.push(id)});
+    tok=j.nextPageToken;if(!tok)break;
+  }
+  const rank=id=>id===DEF_MODEL?0:/flash/.test(id)&&!/lite/.test(id)?1:/lite/.test(id)?2:3;
+  return [...new Set(out)].sort((a,b)=>rank(a)-rank(b)||(a<b?1:-1));
+}
+function fillModels(){
+  const sel=$('gmodel'),list=getModels(),cur=getModel();sel.innerHTML='';
+  const ids=list.length?list:[DEF_MODEL];if(!ids.includes(cur))ids.unshift(cur);
+  ids.forEach(id=>{const o=document.createElement('option');o.value=id;o.textContent=id+(/lite/.test(id)?T('fast'):'');sel.appendChild(o)});sel.value=cur;
+}
+function syncKeyUI(){
+  const st=$('pkeyst'),k=getKey();st.textContent=k?T('keyOn',getModel()):T('keyOff');
+  const b=document.createElement('button');b.type='button';b.className='lnk';b.textContent=k?T('kchg'):T('kgive');b.onclick=openKey;st.appendChild(b);
+}
+let pendingGen=false;
+function openKey(){$('gkey').value='';$('kmsg').textContent='';$('gkey').placeholder=getKey()?'••••••••'+getKey().slice(-4):T('kPh');$('gdel').hidden=!getKey();fillModels();$('ov6').classList.add('on');setTimeout(()=>$('gkey').focus(),50)}
+function closeKey(){$('ov6').classList.remove('on');pendingGen=false}
+$('gclose').onclick=closeKey;
+$('ov6').addEventListener('click',e=>{if(e.target===$('ov6'))closeKey()});
+$('gsave').onclick=async()=>{
+  const k=$('gkey').value.trim()||getKey();
+  if(!k){$('kmsg').textContent=T('kneed');return}
+  $('kmsg').textContent=T('kchecking');$('gsave').disabled=true;
+  try{
+    const list=await listModels(k);
+    kv.set('lh-gkey',k);kv.set('lh-gmodels',JSON.stringify(list));
+    const want=$('gmodel').value;
+    kv.set('lh-gmodel',list.includes(want)&&getModels().includes(want)&&want!==DEF_MODEL?want:(list.includes(getModel())?getModel():(list[0]||DEF_MODEL)));
+    fillModels();syncKeyUI();$('kmsg').textContent=T('ksaved');$('gkey').value='';$('gdel').hidden=false;
+    if(pendingGen){pendingGen=false;setTimeout(()=>{$('ov6').classList.remove('on');aiGo()},500)}
+  }catch(e){$('kmsg').textContent=errText(e)}
+  finally{$('gsave').disabled=false}
+};
+$('gmodel').onchange=()=>{kv.set('lh-gmodel',$('gmodel').value);syncKeyUI();$('kmsg').textContent=T('kmodelok')};
+$('gdel').onclick=()=>{['lh-gkey','lh-gmodels','lh-gmodel'].forEach(kv.del);fillModels();syncKeyUI();$('gdel').hidden=true;$('kmsg').textContent=T('kdeleted')};
+
+/* ---------- floating result sidebar (saved history) ---------- */
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#{1,4}\s*/gm,'').replace(/^\s*[*-]\s+/gm,'• ').replace(/\n/g,'<br>');
+const plain=t=>t.replace(/\*\*/g,'').replace(/__/g,'').replace(/`/g,'').replace(/^#{1,4}\s*/gm,'').replace(/^\s*[*-]\s+/gm,'• ').trim();
+function hookOf(t){const m=plain(t).match(/(?:Hook|হুক)[^:：\n]*[:：]\s*(.+)/i);return m?m[1].replace(/^["“”'‘’]+|["“”'‘’]+$/g,'').trim():''}
+function splitItems(t){
+  const re=/^[ \t]*(?:#{1,4}[ \t]*)?(?:\*\*)?[ \t]*(\d{1,2})[.)।]/gm,ms=[];let m;
+  while((m=re.exec(t)))ms.push({i:m.index,n:+m[1]});
+  let starts=[];
+  if(ms.filter(x=>x.n===1).length>=3)starts=ms.filter(x=>x.n===1);
+  else if(ms.length>=3&&ms.every((x,k)=>k===0||x.n>ms[k-1].n))starts=ms;
+  if(starts.length<3){
+    const parts=t.split(/\n[ \t]*-{3,}[ \t]*\n/).map(x=>x.trim()).filter(Boolean);
+    return parts.length>=3?parts.map(x=>({t:x})):[{t:t.trim()}];
+  }
+  const out=[],pre=t.slice(0,starts[0].i).trim();if(pre)out.push({t:pre,pre:1});
+  starts.forEach((x,k)=>out.push({t:t.slice(x.i,k+1<starts.length?starts[k+1].i:t.length).trim()}));
+  return out;
+}
+function flash(b,txt){const o=b.textContent;b.textContent=txt;b.disabled=true;setTimeout(()=>{b.textContent=o;b.disabled=false},1200)}
+function cbtn(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=async()=>{await copyText(fn());flash(b,T('rcopied'))};return b}
+function fmtTime(ts){
+  const d=new Date(ts),n=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;
+  const t=bnum(h)+':'+bnum(String(d.getMinutes()).padStart(2,'0'))+' '+ap;
+  return d.toDateString()===n.toDateString()?t:bnum(d.getDate())+'/'+bnum(d.getMonth()+1)+' · '+t;
+}
+/* history: saved in this browser, newest first */
+let HIST=[],EXP=new Set(),RUN=null;
+try{HIST=(JSON.parse(kv.get('lh-ai-hist')||'[]')||[]).filter(x=>x&&x.id&&x.type)}catch(e){HIST=[]}
+function persist(){
+  let arr=HIST.filter(x=>!x.busy).map(({id,type,topic,lang,tone,ctx,text,err,errKey,ts})=>({id,type,topic,lang,tone,ctx,text,err,errKey,ts})).slice(0,30);
+  for(;;){try{localStorage.setItem('lh-ai-hist',JSON.stringify(arr));return}catch(e){if(arr.length<=1)return;arr=arr.slice(0,arr.length-1)}}
+}
+function entryEl(e){
+  const open=EXP.has(e.id),g=document.createElement('div');g.className='rg'+(open?' open':'')+(e.busy?' run':'');
+  const h=document.createElement('button');h.type='button';h.className='rgh';h.setAttribute('aria-expanded',String(open));
+  h.innerHTML='<svg class="ic cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span class="t"><b></b><small></small></span><time></time>';
+  h.querySelector('b').textContent=T('p_'+e.type);h.querySelector('small').textContent=e.topic;h.querySelector('time').textContent=fmtTime(e.ts);
+  h.onclick=()=>{open?EXP.delete(e.id):EXP.add(e.id);renderHist()};
+  g.appendChild(h);if(!open)return g;
+  const ac=document.createElement('div');ac.className='rga';
+  if(e.busy){const b=document.createElement('button');b.type='button';b.textContent=T('rstop');b.onclick=()=>{if(RUN)RUN.abort()};ac.appendChild(b)}
+  else{
+    if(e.text)ac.appendChild(cbtn(T('rall'),()=>plain(e.text)));
+    const rg=document.createElement('button');rg.type='button';rg.textContent=T('rregen');rg.onclick=()=>startGen(e);ac.appendChild(rg);
+  }
+  const dl=document.createElement('button');dl.type='button';dl.textContent=T('rdel');dl.onclick=()=>delEntry(e.id);ac.appendChild(dl);
+  g.appendChild(ac);
+  const bd=document.createElement('div');bd.className='rgb';
+  const t=(e.text||'').trim();
+  if(t){
+    let n=0;const items=splitItems(t),multi=items.filter(x=>!x.pre).length>1;
+    items.forEach(it=>{
+      if(it.pre){const p=document.createElement('p');p.className='rpre';p.textContent=plain(it.t);bd.appendChild(p);return}
+      n++;const c=document.createElement('div');c.className='rc';
+      const hd=document.createElement('div');hd.className='rch';
+      if(multi){const nn=document.createElement('span');nn.className='n';nn.textContent=bnum(n);hd.appendChild(nn)}
+      const sp=document.createElement('span');sp.className='sp';hd.appendChild(sp);
+      const hk=e.type==='hook'?hookOf(it.t):'';
+      if(hk)hd.appendChild(cbtn(T('rhook'),()=>hk));
+      hd.appendChild(cbtn(T('rcopy'),()=>plain(it.t)));
+      const x=document.createElement('div');x.className='rx';x.innerHTML=fmt(it.t);
+      c.append(hd,x);bd.appendChild(c);
+    });
+  }
+  if(e.err){
+    const c=document.createElement('div');c.className='rc rerr';const x=document.createElement('div');x.className='rx';x.textContent=e.err;c.appendChild(x);
+    if(e.errKey){const b=document.createElement('button');b.type='button';b.textContent=T('kfix');b.onclick=openKey;c.appendChild(b)}
+    bd.appendChild(c);
+  }
+  if(e.busy){
+    const l=document.createElement('div');l.className='live';l.innerHTML='<i></i><span></span>';
+    const sec=Math.floor((Date.now()-(e.t0||Date.now()))/1000);l.lastChild.textContent=T('rwrite')+' '+bnum(sec)+' '+T('rsec');bd.appendChild(l);
+    if(!t&&sec>12){const hh=document.createElement('p');hh.className='rpre';hh.textContent=T('rslow');bd.appendChild(hh)}
+  }
+  g.appendChild(bd);return g;
+}
+function renderHist(){
+  const body=$('rbody'),top=body.scrollTop;body.innerHTML='';
+  if(!HIST.length){const p=document.createElement('div');p.className='rempty';p.textContent=T('rnone');body.appendChild(p)}
+  HIST.forEach(e=>body.appendChild(entryEl(e)));
+  body.scrollTop=top;syncTab();
+}
+let rfr=0;const schedR=()=>{if(!rfr)rfr=requestAnimationFrame(()=>{rfr=0;renderHist()})};
+function syncTab(){
+  const open=$('rs').classList.contains('on');
+  $('rtab').hidden=open||(!HIST.length&&!RUN);
+  $('rn').textContent=HIST.length?bnum(HIST.length):'';
+  $('rtab').classList.toggle('busy',!!RUN);
+}
+function setRS(open){
+  $('rs').classList.toggle('on',open);$('rs').setAttribute('aria-hidden',String(!open));
+  kv.set('lh-rs-open',open?'1':'0');syncTab();
+}
+$('rmin').onclick=()=>setRS(false);$('rtab').onclick=()=>setRS(true);$('rset').onclick=openKey;
+let clr=0;
+$('rclear').onclick=()=>{
+  if(!HIST.length)return;
+  if(!clr){$('rclear').textContent=T('rsure');clr=setTimeout(()=>{clr=0;$('rclear').textContent=T('rclear')},3000);return}
+  clearTimeout(clr);clr=0;$('rclear').textContent=T('rclear');
+  if(RUN)RUN.abort();HIST=[];EXP.clear();persist();renderHist();
+};
+function delEntry(id){
+  const e=HIST.find(x=>x.id===id);if(e&&e.busy&&RUN)RUN.abort();
+  HIST=HIST.filter(x=>x.id!==id);EXP.delete(id);persist();renderHist();
+}
+$('pgo').onclick=()=>{
+  if(!needTopic())return;
+  if(RUN){$('pmsg').textContent=T('rbusy');return}
+  if(!getKey()){pendingGen=true;openKey();return}
+  aiGo();
+};
+function aiGo(){
+  const o=formVals();if(!o.topic)return;
+  $('ov3').classList.remove('on');startGen(o);
+}
+function startGen(o){
+  if(RUN){setRS(true);return}
+  const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:o.type,topic:o.topic,lang:o.lang,tone:o.tone||'',ctx:o.ctx||'',text:'',err:'',errKey:false,ts:Date.now(),busy:false};
+  HIST.unshift(e);EXP=new Set([e.id]);setRS(true);renderHist();$('rbody').scrollTop=0;aiRun(e);
+}
+async function aiRun(e){
+  const key=getKey();
+  if(!key){e.err=T('keyOff');e.errKey=true;persist();renderHist();return}
+  RUN=new AbortController();const ctl=RUN;e.busy=true;e.t0=Date.now();renderHist();
+  const tick=setInterval(()=>{if(!e.text)renderHist()},1000);
+  const take=o=>{
+    const c=(o.candidates||[])[0];
+    if(o.promptFeedback&&o.promptFeedback.blockReason&&!e.text)e.err=T('eBlock');
+    if(c&&c.content&&c.content.parts)c.content.parts.forEach(p=>{if(p.text&&!p.thought)e.text+=p.text});
+    if(c&&c.finishReason&&/SAFETY|BLOCK|PROHIBITED/.test(c.finishReason)&&!e.text)e.err=T('eBlock');
+  };
+  try{
+    const base={contents:[{role:'user',parts:[{text:buildPrompt(e)}]}]};
+    /* thinking is on by default and makes first text slow; turn it down (Gemini 3 uses level, 2.5 uses budget) */
+    const cfgs=[{thinkingConfig:{thinkingLevel:'low'}},{thinkingConfig:{thinkingLevel:'LOW'}},{thinkingConfig:{thinkingBudget:0}},null];
+    const mk='lh-think-'+getModel();let st=+(kv.get(mk)||0);if(!(st>=0&&st<cfgs.length))st=0;
+    const url=GAPI+'/models/'+encodeURIComponent(getModel())+':streamGenerateContent?alt=sse';
+    let r;
+    for(let i=st;i<cfgs.length;i++){
+      const b=Object.assign({},base);if(cfgs[i])b.generationConfig=cfgs[i];
+      r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(b),signal:ctl.signal});
+      if(r.ok){kv.set(mk,String(i));break}
+      const er=await errFrom(r);
+      if(er.status===400&&!/api key/i.test(er.message)&&i<cfgs.length-1)continue;
+      throw er;
+    }
+    if(r.body&&r.body.getReader){
+      const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+      for(;;){
+        const{done,value}=await rd.read();if(done)break;
+        buf+=dec.decode(value,{stream:true});let i;
+        while((i=buf.indexOf('\n'))>=0){
+          const line=buf.slice(0,i).trim();buf=buf.slice(i+1);
+          if(!line.startsWith('data:'))continue;const j=line.slice(5).trim();if(!j||j==='[DONE]')continue;
+          try{take(JSON.parse(j))}catch(x){}
+        }
+        schedR();
+      }
+    }else{
+      const txt=await r.text();txt.split('\n').forEach(l=>{l=l.trim();if(l.startsWith('data:')){try{take(JSON.parse(l.slice(5)))}catch(x){}}});
+    }
+    if(!e.text&&!e.err)e.err=T('eEmpty');
+  }catch(x){
+    if(x&&x.name==='AbortError'){if(!e.text)e.err=T('rstopped')}
+    else{e.err=errText(x);e.errKey=!!(x&&[400,401,403,404,429].includes(x.status))}
+  }finally{
+    e.busy=false;RUN=null;clearInterval(tick);cancelAnimationFrame(rfr);rfr=0;persist();renderHist();
+  }
+}
+{const sv=kv.get('lh-rs-open');setRS(HIST.length?(sv===null?innerWidth>=900:sv==='1'):false)}
+renderHist();
+syncKeyUI();
 
 /* ---------- accordion + PWA ---------- */
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.acc')||!d.open)return;const sec=d.parentElement;[...sec.children].forEach(x=>{if(x!==d&&x.matches('details.acc'))x.open=false})},true);
@@ -1341,7 +1729,6 @@ function applyLang(){
   if($('ov3').classList.contains('on'))$('pttl').textContent=T('p_'+PM.type);
   fillPanel();
 }
-$$('[data-l]').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('lh-lang',L)}catch(e){}applyLang()});
 
 setAR('9:16');pushH();applyLang();libLoad();tbPlace();
 {const f=$('pc').cloneNode(true);f.id='pc2';f.classList.add('m');document.querySelector('.foot').prepend(f)}

@@ -1,7 +1,7 @@
 {
-  "name": "Video Editor — Reels Studio",
-  "short_name": "Reels Studio",
-  "description": "Free reels video editor with text overlays and bulk export.",
+  "name": "ভিডিও এডিটর — রিলস স্টুডিও",
+  "short_name": "রিলস স্টুডিও",
+  "description": "ফ্রি রিলস ভিডিও এডিটর — টেক্সট ওভারলে আর বাল্ক এক্সপোর্ট।",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
